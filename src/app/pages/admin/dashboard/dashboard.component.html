@@ -1,16 +1,63 @@
-<h1>Resúmenes</h1>
-<mat-grid-list cols="2" rowHeight="2:1">
-  <mat-grid-tile>
-    <h2>ITA SALUD</h2>
-    <ul>
-      <li style="color: green">Total de Ingresos : $150.000,00</li>
-      <li style="color: red">Total de Egresos : $100.000,00</li>
-      <hr />
-      <li>Ingresos por alquileres : $150.000,00</li>
-      <li>Ingresos por Fotocopias : $150.000,00</li>
-    </ul>
+<mat-tab-group>
+  <mat-tab label="RESUMENES">
+    <h1>Resúmenes</h1>
+    <mat-grid-list cols="2" rowHeight="2:1">
+      <mat-grid-tile>
+        <h2>ITA SALUD</h2>
+        <ul>
+          <li *ngFor="let tipo of listaMovimientosFiltradaByTipo">
+            Total de
+            <span
+              [ngStyle]="{ color: tipo.tipo === 'INGRESO' ? 'green' : 'red' }"
+            >
+              {{ tipo.tipo }}:
+
+              {{ tipo.total | currency }}
+            </span>
+          </li>
+        </ul>
+      </mat-grid-tile>
+      <mat-grid-tile><H2>INTERNACION DOMICILIARIA</H2></mat-grid-tile>
+      <mat-grid-tile>
+        <h2>PREOCUPACIONALES</h2>
+      </mat-grid-tile>
+      <mat-grid-tile><h2>OTROS</h2></mat-grid-tile>
+    </mat-grid-list>
+    <!-- <app-resumen-ita-salud></app-resumen-ita-salud>  -->
+  </mat-tab>
+  <mat-tab label="ITA SALUD">
+    <h1>ITA SALUD</h1>
+    <!-- Contenido del resumen de ITA SALUD -->
+    <!-- <app-resumen-ita-salud></app-resumen-ita-salud>  -->
+    <div *ngFor="let categoria of categorias">
+      <h2>{{ categoria.name | titlecase }}</h2>
+      <ul>
+        <li *ngFor="let movimiento of filterMovimientos(categoria.id)">
+          {{ movimiento.description | titlecase }} - {{ movimiento.amount }}
+        </li>
+      </ul>
+    </div>
+  </mat-tab>
+  <mat-tab label="INTERNACION DOMICILIARIA">
+    <h2>Internación domiciliaria</h2>
+    <!-- <app-resumen-internacion-domiciliaria></app-resumen-internacion-domiciliaria>  -->
+  </mat-tab>
+  <mat-tab label="PREOCUOACIONALES">
+    <h2>Preocupacionales</h2>
+  </mat-tab>
+  <mat-tab label="OTROS">
+    <h2>Otros</h2>
+    <!-- <app-resumen-internacion-domiciliaria></app-resumen-internacion-domiciliaria>  -->
+  </mat-tab>
+</mat-tab-group>
+
+<!-- <mat-grid-list cols="2" rowHeight="0.5rem">
+  <mat-grid-tile
+    *ngFor="let tile of tiles"
+    [colspan]="tile.cols"
+    [rowspan]="tile.rows"
+    [style.background]="tile.color"
+  >
+    {{ tile.text }}
   </mat-grid-tile>
-  <mat-grid-tile><H2>INTERNACION DOMICILIARIA</H2></mat-grid-tile>
-  <mat-grid-tile><h2>PREOCUPACIONALES</h2></mat-grid-tile>
-  <mat-grid-tile><h2>OTROS</h2></mat-grid-tile>
-</mat-grid-list>
+</mat-grid-list> -->

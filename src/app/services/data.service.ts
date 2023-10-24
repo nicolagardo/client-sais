@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Movimiento } from '../interfaces/formMovimientos';
 import { BehaviorSubject, Observable } from 'rxjs';
-const initFila: Movimiento = {
+const initFila: any = {
   tipo: '',
   description: '',
   category: '',

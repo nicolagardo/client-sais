@@ -1,6 +1,6 @@
-:host {
-  background-color: #ac0a0a; /* Cambia el color según tu preferencia */
-}
+// :host {
+//   background-color: #ac0a0a; /* Cambia el color según tu preferencia */
+// }
 .demo-table {
   width: 100%;
 }
@@ -30,3 +30,23 @@
 // .mat-row:not(:nth-child(4n+1)){
 //   background-color:#ffffff;
 // }
+
+.custom-button {
+  margin-right: 10px; /* Espacio entre botones */
+  background-color: transparent; /* Fondo transparente */
+  border: none; /* Eliminar el borde */
+  padding: 0; /* Eliminar el espacio interno */
+}
+
+
+.green-text {
+  color: green;
+}
+
+.red-text {
+  color: red;
+}
+
+.grey-text {
+  color: grey;
+}

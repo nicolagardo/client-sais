@@ -1,0 +1,41 @@
+.custom-button {
+    background-color: #007bff; /* Cambia el color de fondo según tu diseño */
+    color: white; /* Cambia el color del texto según tu diseño */
+    border: none; /* Elimina el borde del botón */
+    padding: 10px 20px; /* Ajusta el espaciado interno del botón */
+    border-radius: 4px; /* Agrega bordes redondeados */
+    cursor: pointer; /* Cambia el cursor al pasar el ratón */
+    transition: background-color 0.3s ease; /* Agrega una transición suave en el cambio de color de fondo */
+  
+    /* Estilo al pasar el ratón por encima */
+    &:hover {
+      background-color: #0056b3; /* Cambia el color de fondo al pasar el ratón */
+    }
+  
+    /* Estilo al hacer clic en el botón */
+    &:active {
+      background-color: #003e80; /* Cambia el color de fondo al hacer clic */
+    }
+  }
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .table th, .table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+  
+  .table th {
+    background-color: #f2f2f2;
+  }
+  
+  .table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+// * {
+//     background-color: #65705c
+//     ;
+// }

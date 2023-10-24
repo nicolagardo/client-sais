@@ -1,22 +1,23 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Movimiento } from 'src/app/interfaces/formMovimientos';
+import {
+  CategoriaMovimiento,
+  Movimiento,
+} from 'src/app/interfaces/formMovimientos';
 import { DataService } from 'src/app/services/data.service';
+import { ItaSaludService } from 'src/app/services/ita-salud.service';
+import { ApiResponse } from '../../ita-salud/ita-salud.component';
 
-const mov: Movimiento = {
-  tipo: 'EGRESO',
-  description: '',
-  category: '',
-  amount: 0,
-  date: new Date('01/01/2002'),
-};
+const mov: any = [];
 @Component({
   selector: 'app-modal-movimientos',
   templateUrl: './modal-movimientos.component.html',
   styleUrls: ['./modal-movimientos.component.scss'],
 })
 export class ModalMovimientosComponent implements OnInit {
+  categorias: CategoriaMovimiento[] = [];
+
   // private fila$ = new BehaviorSubject<any>({});
 
   // get selectedFila$() {
@@ -30,7 +31,8 @@ export class ModalMovimientosComponent implements OnInit {
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: any,
     private readonly fb: FormBuilder,
-    private readonly dataSvc: DataService
+    private readonly dataSvc: DataService,
+    private readonly itaSaludSvc: ItaSaludService
   ) {}
 
   movimientoForm: FormGroup = this.fb.group({
@@ -45,10 +47,25 @@ export class ModalMovimientosComponent implements OnInit {
     this.dataSvc.setRow(row);
   }
   // aaa = new Movimiento
-  onSave(): void {
-    const formValue: Movimiento = this.movimientoForm.value;
-    console.log('formValue en onSave ->', formValue);
-    this.dataSvc.setRow(formValue);
+  onSave(movimiento: FormGroup): void {
+    console.log('movimiento en funcion->', movimiento);
+    console.log('movimientoForm->', this.movimientoForm.value);
+    this.itaSaludSvc.setMovimiento(movimiento.value).subscribe({
+      next: (response: ApiResponse) => {
+        console.log('Respuesta del servidor:', response);
+
+        // Realiza acciones adicionales en función de la respuesta.
+      },
+      error: (error: any) => {
+        console.error('Error en la solicitud:', error);
+        // Maneja errores de manera adecuada.
+      },
+    });
   }
-  ngOnInit(): void {}
+
+  ngOnInit(): void {
+    this.itaSaludSvc.getAllCategories().subscribe((categorias) => {
+      this.categorias = categorias;
+    });
+  }
 }

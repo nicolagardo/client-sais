@@ -3,15 +3,19 @@ import { CommonModule } from '@angular/common';
 
 import { PreocupacionalesRoutingModule } from './preocupacionales-routing.module';
 import { PreocupacionalesComponent } from './preocupacionales.component';
-
+import { MatGridListModule } from '@angular/material/grid-list';
+import { MaterialModule } from 'src/app/material.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
-  declarations: [
-    PreocupacionalesComponent
-  ],
+  declarations: [PreocupacionalesComponent],
   imports: [
     CommonModule,
-    PreocupacionalesRoutingModule
-  ]
+    PreocupacionalesRoutingModule,
+    MaterialModule,
+    MatGridListModule,
+    ReactiveFormsModule,
+    FormsModule,
+  ],
 })
-export class PreocupacionalesModule { }
+export class PreocupacionalesModule {}

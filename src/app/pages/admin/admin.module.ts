@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 import { AdminRoutingModule } from './admin-routing.module';
 import { AdminComponent } from './admin.component';
@@ -7,14 +8,24 @@ import { ModalMovimientosComponent } from './components/modal-movimientos/modal-
 import { MaterialModule } from 'src/app/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AjustesComponent } from './components/ajustes/ajustes.component';
-
+import { PacientesComponent } from './shared/pacientes/pacientes.component';
+import { ProfesionalesComponent } from './shared/profesionales/profesionales.component';
+import { EmpresasComponent } from './shared/empresas/empresas.component';
 @NgModule({
-  declarations: [AdminComponent, ModalMovimientosComponent, AjustesComponent],
+  declarations: [
+    AdminComponent,
+    ModalMovimientosComponent,
+    AjustesComponent,
+    PacientesComponent,
+    ProfesionalesComponent,
+    EmpresasComponent,
+  ],
   imports: [
     CommonModule,
     AdminRoutingModule,
     MaterialModule,
     ReactiveFormsModule,
+    FormsModule,
   ],
   exports: [AdminComponent],
 })

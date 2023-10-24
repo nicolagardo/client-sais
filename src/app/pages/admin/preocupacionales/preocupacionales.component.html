@@ -1,1 +1,245 @@
-<p>preocupacionales works!</p>
+<mat-accordion class="example-headers-align">
+  <mat-expansion-panel [expanded]="step === 0" (opened)="setStep(0)" hideToggle>
+    <mat-expansion-panel-header>
+      <mat-panel-title> Datos personales </mat-panel-title>
+      <mat-panel-description>
+        Agrega los datos del paciente
+        <mat-icon>account_circle</mat-icon>
+      </mat-panel-description>
+    </mat-expansion-panel-header>
+    <!-- Buscar paciente -->
+    <form class="example-form">
+      <mat-form-field class="example-full-width">
+        <mat-label>DNI</mat-label>
+        <input
+          matInput
+          aria-label="dni"
+          [matAutocomplete]="auto1"
+          [formControl]="pacienteCtrl"
+        />
+        <mat-autocomplete #auto1="matAutocomplete">
+          <mat-option
+            *ngFor="let paciente of filteredPacientes | async"
+            [value]="paciente.dni"
+            (click)="onDniSelected(paciente)"
+            (click)="onPacienteSelected(paciente)"
+          >
+            <span>{{ paciente.dni }}</span> |
+            <small>{{ paciente.lastName }}</small>
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+
+      <br />
+
+      <mat-slide-toggle
+        [checked]="pacienteCtrl.disabled"
+        (change)="
+          pacienteCtrl.disabled ? pacienteCtrl.enable() : pacienteCtrl.disable()
+        "
+      >
+        Nuevo paciente?
+      </mat-slide-toggle>
+    </form>
+    <!-- Fin busqueda paciente -->
+
+    <mat-form-field>
+      <mat-label>Apellido</mat-label>
+      <input matInput [value]="selectedPaciente?.lastName" />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Nombres</mat-label>
+      <input matInput [value]="selectedPaciente?.firstName" />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>DNI</mat-label>
+      <input matInput type="number" min="1" [value]="selectedPaciente?.dni" />
+    </mat-form-field>
+
+    <mat-form-field class="form-new-preocupacional">
+      <mat-label>EMPRESA</mat-label>
+      <!-- <input matInput aria-label="numId" [matAutocomplete]="auto2" /> -->
+      <input
+        matInput
+        aria-label="numId"
+        [matAutocomplete]="auto2"
+        [(ngModel)]="nombreEmpresa"
+        [disabled]="!selectedPaciente || !selectedPaciente.empresa_id"
+      />
+      <mat-autocomplete #auto2="matAutocomplete">
+        <mat-option
+          *ngFor="let empresa of filteredEmpresas | async"
+          [value]="empresa.razonSocial"
+          (click)="onNumIdSelected(empresa)"
+        >
+          <span>{{ empresa.numId }}</span> |
+          <small>{{ empresa.razonSocial }}</small>
+        </mat-option>
+      </mat-autocomplete>
+    </mat-form-field>
+    <mat-action-row>
+      <button mat-button color="primary" (click)="nextStep()">Siguiente</button>
+    </mat-action-row>
+  </mat-expansion-panel>
+
+  <!-- <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle>
+    <mat-expansion-panel-header>
+      <mat-panel-title> Exámen </mat-panel-title>
+      <mat-panel-description>
+        Elgia el tipo de exámen
+        <mat-icon>map</mat-icon>
+      </mat-panel-description>
+    </mat-expansion-panel-header>
+
+    
+
+  <!-- <mat-action-row>
+      <button mat-button color="warn" (click)="prevStep()">Previo</button>
+      <button mat-button color="primary" (click)="nextStep()">Siguiente</button>
+    </mat-action-row>
+  </mat-expansion-panel> -->
+
+  <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle>
+    <mat-expansion-panel-header>
+      <mat-panel-title> Exámen </mat-panel-title>
+      <mat-panel-description>
+        Elige el tipo de examen
+        <mat-icon>local_hospital</mat-icon>
+      </mat-panel-description>
+    </mat-expansion-panel-header>
+
+    <mat-form-field class="form-new-preocupacional">
+      <mat-label>Tipo de Examen</mat-label>
+      <mat-select [(ngModel)]="selectedExamType" name="examType">
+        <mat-option value="preocupacional">Examen Preocupacional</mat-option>
+        <mat-option value="noRecurrente">Examen No Recurrente</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Agregar una condición para mostrar el campo de autocompletado según el tipo de examen seleccionado -->
+    <div *ngIf="selectedExamType === 'preocupacional'">
+      <mat-form-field>
+        <mat-label>Tipo de Exámen Preocupacional</mat-label>
+        <mat-select
+          [(ngModel)]="selectedPreEmploymentExamType"
+          name="preEmploymentExamType"
+          (change)="onPreEmploymentExamTypeSelected()"
+        >
+          <mat-option value="tipoA">Tipo A</mat-option>
+          <mat-option value="tipoB">Tipo B</mat-option>
+          <mat-option value="tipoC">Tipo C</mat-option>
+          <mat-option value="tipoD">Tipo D</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="selectedExamType === 'noRecurrente'">
+      <!-- <mat-form-field class="form-no-recurrente">
+        <mat-label>Exámen</mat-label>
+        <input matInput aria-label="examenId" [matAutocomplete]="examen" />
+        <mat-autocomplete #examen="matAutocomplete"> </mat-autocomplete>
+      </mat-form-field> -->
+
+      <mat-form-field class="form-new-preocupacional">
+        <mat-label>Laboratorios</mat-label>
+        <input
+          matInput
+          aria-label="examenId"
+          [matAutocomplete]="laboratorios"
+        />
+        <mat-autocomplete #laboratorios="matAutocomplete">
+          <mat-option
+            *ngFor="let ex of filteredExamenes | async"
+            [value]="ex.name"
+            (click)="onNumIdExamSelected(ex)"
+          >
+            <span>{{ ex.numId }}</span> |
+            <small>{{ ex.name | uppercase }}</small>
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+      <div class="mat-icon-button" (click)="addAnotherStudy(selectedExamen)">
+        <mat-icon color="primary" class="add-icon">add</mat-icon>
+      </div>
+      <mat-form-field class="form-new-preocupacional">
+        <mat-label>Exámenes profesionales</mat-label>
+        <input
+          matInput
+          aria-label="examenId"
+          [matAutocomplete]="examenProfesional"
+        />
+        <mat-autocomplete #examenProfesional="matAutocomplete">
+          <mat-option
+            *ngFor="let ex of filteredExamenes | async"
+            [value]="ex.name"
+            (click)="onNumIdExamSelected(ex)"
+          >
+            <span>{{ ex.numId }}</span> |
+            <small>{{ ex.name | uppercase }}</small>
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+      <div class="mat-icon-button" (click)="addAnotherStudy(selectedExamen)">
+        <mat-icon color="primary" class="add-icon">add</mat-icon>
+      </div>
+      <mat-form-field class="form-new-preocupacional">
+        <mat-label>¿Desea realizar rayos X?</mat-label>
+        <mat-select [(ngModel)]="selectedRayos">
+          <mat-option *ngFor="let opcion of opcionesRayos" [value]="opcion">{{
+            opcion
+          }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre del Examen/Laboratorio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let e of examenesSeleccionados; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ e.name }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <mat-action-row>
+      <button mat-button color="warn" (click)="prevStep()">Previo</button>
+      <button mat-button color="primary" (click)="nextStep()">Siguiente</button>
+    </mat-action-row>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)" hideToggle>
+    <mat-expansion-panel-header>
+      <mat-panel-title> Día de los exámenes </mat-panel-title>
+      <mat-panel-description>
+        Informe el día del preocupacional
+        <mat-icon>date_range</mat-icon>
+      </mat-panel-description>
+    </mat-expansion-panel-header>
+
+    <mat-form-field>
+      <mat-label>Fecha</mat-label>
+      <input
+        matInput
+        [matDatepicker]="picker"
+        (focus)="picker.open()"
+        readonly
+      />
+    </mat-form-field>
+    <mat-datepicker #picker></mat-datepicker>
+
+    <mat-action-row>
+      <button mat-button color="warn" (click)="prevStep()">Previo</button>
+      <button mat-button color="primary" (click)="nextStep()">Fin</button>
+    </mat-action-row>
+  </mat-expansion-panel>
+</mat-accordion>
+
+<!-- <app-pacientes></app-pacientes> -->

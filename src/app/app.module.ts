@@ -10,7 +10,7 @@ import { MaterialModule } from './material.module';
 import { HomeModule } from './pages/home/home.module';
 import { SidebarModule } from './shared/components/sidebar/sidebar.module';
 import { CommonModule } from '@angular/common';
-
+import { HttpClientModule } from '@angular/common/http';
 @NgModule({
   declarations: [AppComponent, HeaderComponent, FooterComponent],
   imports: [
@@ -21,6 +21,7 @@ import { CommonModule } from '@angular/common';
     HomeModule,
     SidebarModule,
     CommonModule,
+    HttpClientModule,
   ],
   providers: [],
   bootstrap: [AppComponent],

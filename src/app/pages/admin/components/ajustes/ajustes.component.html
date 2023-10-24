@@ -1,10 +1,54 @@
 <h1>AJUSTES</h1>
-<h2>Categorias</h2>
-<!-- <mat-card>
+<mat-card>
   <mat-card-header>
-    <mat-card-title>Estadísticas</mat-card-title>
+    <mat-card-title>Categorías</mat-card-title>
   </mat-card-header>
-  <mat-card-content> -->
-<button mat-button color="primary"><mat-icon>add</mat-icon> Agregar</button>
-<!-- </mat-card-content>
-</mat-card> -->
+  <mat-card-content>
+    <button mat-button color="primary"><mat-icon>add</mat-icon> Agregar</button>
+  </mat-card-content>
+</mat-card>
+<!-- FORMULARIO ADD CATEGORIA -->
+<form #categoryForm="ngForm" (ngSubmit)="addCategory(categoryForm.value)">
+  <mat-form-field>
+    <input matInput placeholder="Nombre" name="nombre" ngModel required />
+  </mat-form-field>
+  <mat-form-field>
+    <input
+      matInput
+      placeholder="Descripción"
+      name="descripcion"
+      ngModel
+      required
+    />
+  </mat-form-field>
+  <button mat-button color="primary" type="submit">
+    <mat-icon>add</mat-icon> Agregar
+  </button>
+</form>
+
+<!-- TABLA -->
+<mat-table [dataSource]="dataSource">
+  <ng-container matColumnDef="nombre">
+    <mat-header-cell *matHeaderCellDef> Nombre </mat-header-cell>
+    <mat-cell *matCellDef="let row"> {{ row.nombre }} </mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="descripcion">
+    <mat-header-cell *matHeaderCellDef> Descripción </mat-header-cell>
+    <mat-cell *matCellDef="let row"> {{ row.descripcion }} </mat-cell>
+  </ng-container>
+  <ng-container matColumnDef="acciones">
+    <mat-header-cell *matHeaderCellDef> Acciones </mat-header-cell>
+    <mat-cell *matCellDef="let row">
+      <button mat-icon-button (click)="editCategory(row)">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button (click)="deleteCategory(row)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </mat-cell>
+  </ng-container>
+
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+</mat-table>
