@@ -1,7 +1,33 @@
 <h1>Ingresos y Egresos</h1>
+<!-- <ng-container *ngIf="movimientos$ | async as movimientos; else loading"> -->
 <div class="demo-button-container">
-  <button mat-raised-button (click)="onOpenModal()" class="demo-button">
+  <button
+    mat-raised-button
+    (click)="onOpenModal()"
+    class="demo-button"
+    style="margin: 2rem"
+    color="primary"
+  >
     Agregar movimiento
+  </button>
+
+  <mat-form-field>
+    <mat-select placeholder="Filtrar por Fecha" [(value)]="filtroFecha">
+      <mat-option value="ultimoMes">Mes Actual</mat-option>
+      <mat-option value="mesAnterior">Mes Anterior</mat-option>
+      <mat-option value="hoy">Hoy</mat-option>
+      <mat-option value="ultimaSemana">Última Semana</mat-option>
+      <!-- Opciones adicionales según tus necesidades -->
+    </mat-select>
+  </mat-form-field>
+
+  <button
+    mat-raised-button
+    (click)="aplicarFiltroFecha()"
+    class="mat-margin-start"
+    color="primary"
+  >
+    Aplicar
   </button>
 </div>
 
@@ -10,6 +36,13 @@
   [dataSource]="movimientosTest"
   class="mat-elevation-z8 demo-table"
 >
+  <!-- Fecha Column -->
+  <ng-container matColumnDef="date">
+    <th mat-header-cell *matHeaderCellDef>Fecha</th>
+    <td mat-cell *matCellDef="let element">
+      {{ element.date | date : "dd/MM/yyyy" }}
+    </td>
+  </ng-container>
   <!-- Tipo Column -->
   <ng-container matColumnDef="tipo">
     <th mat-header-cell *matHeaderCellDef>Tipo</th>
@@ -39,16 +72,9 @@
   <!-- Monto Column -->
   <ng-container matColumnDef="amount">
     <th mat-header-cell *matHeaderCellDef>Monto</th>
-    <td mat-cell *matCellDef="let element">{{ element.amount }}</td>
+    <td mat-cell *matCellDef="let element">{{ element.amount | currency }}</td>
   </ng-container>
 
-  <!-- Fecha Column -->
-  <ng-container matColumnDef="date">
-    <th mat-header-cell *matHeaderCellDef>Fecha</th>
-    <td mat-cell *matCellDef="let element">
-      {{ element.date | date : "short" }}
-    </td>
-  </ng-container>
   <!-- Acciones Column -->
   <ng-container matColumnDef="actions">
     <th mat-header-cell *matHeaderCellDef>Acciones</th>
@@ -56,13 +82,18 @@
       <div class="table-btn-row" *ngIf="selected">
         <button
           mat-flat-button
-          (click)="onOpenModal(selected)"
+          (click)="onOpenModal(element)"
           matTooltip="Editar"
           class="custom-button"
         >
           <mat-icon color="accent">edit</mat-icon>
         </button>
-        <button mat-flat-button matTooltip="Borrar" class="custom-button">
+        <button
+          mat-flat-button
+          (click)="openDeleteConfirmationDialog(element.id)"
+          matTooltip="Borrar"
+          class="custom-button"
+        >
           <mat-icon color="warn">delete</mat-icon>
         </button>
       </div>
@@ -77,8 +108,10 @@
   >
     <!-- Contenido de las celdas de la fila -->
   </tr>
-
-  <!-- <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr> -->
-  <!-- <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr> -->
 </table>
+<mat-paginator [pageSizeOptions]="[5, 10, 25, 50]"></mat-paginator>
+
 <div *ngIf="noHayResultados">No hay resultados disponibles.</div>
+<!-- Renderizar la lista de movimientos aquí -->
+<!-- </ng-container>
+<ng-template #loading>Cargando...</ng-template> -->

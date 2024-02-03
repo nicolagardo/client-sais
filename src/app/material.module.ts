@@ -18,6 +18,7 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatTabsModule } from '@angular/material/tabs';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 const myModules = [
   MatToolbarModule,
@@ -47,6 +48,7 @@ const myModules = [
   MatNativeDateModule,
   MatSlideToggleModule,
   MatTabsModule,
+  MatPaginatorModule,
 ];
 
 @NgModule({

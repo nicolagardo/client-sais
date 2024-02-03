@@ -1,54 +1,74 @@
 <h1>AJUSTES</h1>
-<mat-card>
-  <mat-card-header>
-    <mat-card-title>Categorías</mat-card-title>
-  </mat-card-header>
-  <mat-card-content>
-    <button mat-button color="primary"><mat-icon>add</mat-icon> Agregar</button>
-  </mat-card-content>
-</mat-card>
-<!-- FORMULARIO ADD CATEGORIA -->
-<form #categoryForm="ngForm" (ngSubmit)="addCategory(categoryForm.value)">
-  <mat-form-field>
-    <input matInput placeholder="Nombre" name="nombre" ngModel required />
-  </mat-form-field>
-  <mat-form-field>
-    <input
-      matInput
-      placeholder="Descripción"
-      name="descripcion"
-      ngModel
-      required
-    />
-  </mat-form-field>
-  <button mat-button color="primary" type="submit">
-    <mat-icon>add</mat-icon> Agregar
-  </button>
-</form>
 
-<!-- TABLA -->
-<mat-table [dataSource]="dataSource">
-  <ng-container matColumnDef="nombre">
-    <mat-header-cell *matHeaderCellDef> Nombre </mat-header-cell>
-    <mat-cell *matCellDef="let row"> {{ row.nombre }} </mat-cell>
-  </ng-container>
+<mat-tab-group>
+  <mat-tab label="Categorías">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Categorías de movimientos</mat-card-title>
+      </mat-card-header>
+      <!-- <mat-card-content>
+        <button mat-button color="primary">
+          <mat-icon>add</mat-icon> Agregar
+        </button>
+      </mat-card-content> -->
+    </mat-card>
+    <!-- FORMULARIO ADD CATEGORIA -->
+    <form #categoryForm="ngForm" (ngSubmit)="saveChanges(categoryForm.value)">
+      <mat-form-field>
+        <input matInput placeholder="Nombre" name="name" ngModel required />
+      </mat-form-field>
+      <input matInput name="id" ngModel [hidden]="true" />
 
-  <ng-container matColumnDef="descripcion">
-    <mat-header-cell *matHeaderCellDef> Descripción </mat-header-cell>
-    <mat-cell *matCellDef="let row"> {{ row.descripcion }} </mat-cell>
-  </ng-container>
-  <ng-container matColumnDef="acciones">
-    <mat-header-cell *matHeaderCellDef> Acciones </mat-header-cell>
-    <mat-cell *matCellDef="let row">
-      <button mat-icon-button (click)="editCategory(row)">
-        <mat-icon>edit</mat-icon>
+      <button
+        mat-button
+        color="primary"
+        type="submit"
+        [disabled]="categoryForm.invalid"
+      >
+        <mat-icon>{{ isEditing ? "save" : "add" }}</mat-icon>
+        {{ isEditing ? "Guardar Cambios" : "Agregar" }}
       </button>
-      <button mat-icon-button (click)="deleteCategory(row)">
-        <mat-icon>delete</mat-icon>
-      </button>
-    </mat-cell>
-  </ng-container>
+      <!--   <button
+        mat-button
+        color="primary"
+        type="submit"
+        [disabled]="categoryForm.invalid"
+      >
+        <mat-icon>add</mat-icon> Agregar
+      </button> -->
+      <button mat-button type="button" (click)="resetForm()">Limpiar</button>
+    </form>
 
-  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-  <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
-</mat-table>
+    <!-- TABLA -->
+    <mat-table [dataSource]="dataSource">
+      <ng-container matColumnDef="name">
+        <mat-header-cell *matHeaderCellDef> Nombre </mat-header-cell>
+        <mat-cell *matCellDef="let row"> {{ row.name }} </mat-cell>
+      </ng-container>
+
+      <!-- <ng-container matColumnDef="id">
+        <mat-header-cell *matHeaderCellDef> Id </mat-header-cell>
+        <mat-cell *matCellDef="let row"> {{ row.id }} </mat-cell>
+      </ng-container> -->
+      <ng-container matColumnDef="acciones">
+        <mat-header-cell *matHeaderCellDef> Acciones </mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          <button mat-icon-button (click)="editCategoria(row)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button (click)="deleteCategory(row.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+    </mat-table>
+  </mat-tab>
+  <mat-tab label="...">
+    <!-- Contenido de la pestaña 2 -->
+    <p>Contenido de la pestaña 2</p>
+  </mat-tab>
+  <!-- Agrega más pestañas según sea necesario -->
+</mat-tab-group>

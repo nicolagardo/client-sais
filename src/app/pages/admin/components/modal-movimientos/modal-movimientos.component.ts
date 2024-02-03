@@ -1,5 +1,10 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import {
   CategoriaMovimiento,
@@ -8,38 +13,41 @@ import {
 import { DataService } from 'src/app/services/data.service';
 import { ItaSaludService } from 'src/app/services/ita-salud.service';
 import { ApiResponse } from '../../ita-salud/ita-salud.component';
+import { DecimalPipe } from '@angular/common';
 
 const mov: any = [];
 @Component({
   selector: 'app-modal-movimientos',
   templateUrl: './modal-movimientos.component.html',
   styleUrls: ['./modal-movimientos.component.scss'],
+  providers: [DecimalPipe], // Asegúrate de incluir DecimalPipe en la lista de providers
 })
 export class ModalMovimientosComponent implements OnInit {
   categorias: CategoriaMovimiento[] = [];
+  amountControl = new FormControl('', [Validators.required]);
 
-  // private fila$ = new BehaviorSubject<any>({});
-
-  // get selectedFila$() {
-  //   return this.fila$.asObservable();
-  // }
-  // setFila(data: any) {
-  //   this.fila$.next(data);
-  // }
   selected? = this.data.movimiento;
   selectedRow$ = this.dataSvc.selectedRow$;
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: any,
     private readonly fb: FormBuilder,
     private readonly dataSvc: DataService,
-    private readonly itaSaludSvc: ItaSaludService
+    private readonly itaSaludSvc: ItaSaludService,
+    private decimalPipe: DecimalPipe
   ) {}
+  formatAmount(event: any): void {
+    let inputValue = event.target.value;
+    inputValue = inputValue.replace(/[^0-9.]+/g, ''); // Mantén solo dígitos y el punto decimal
+    const formattedValue = this.decimalPipe.transform(inputValue, '1.0-0');
+    this.amountControl.setValue(formattedValue, { emitEvent: false });
+  }
 
   movimientoForm: FormGroup = this.fb.group({
+    id: this.data ? this.data.movimiento.id : 0,
     tipo: this.data ? this.data.movimiento.tipo : [''],
     description: this.data ? this.data.movimiento.description : [''],
     category: this.data ? this.data.movimiento.category : [''],
-    amount: this.data ? this.data.movimiento.amount : [''],
+    amount: this.data ? this.amountControl : this.amountControl, //this.data ? this.data.movimiento.amount : [''],
     date: this.data ? this.data.movimiento.date : [Date.now()],
   });
 
@@ -48,9 +56,11 @@ export class ModalMovimientosComponent implements OnInit {
   }
   // aaa = new Movimiento
   onSave(movimiento: FormGroup): void {
-    console.log('movimiento en funcion->', movimiento);
-    console.log('movimientoForm->', this.movimientoForm.value);
-    this.itaSaludSvc.setMovimiento(movimiento.value).subscribe({
+    movimiento.controls['amount'].setValue(
+      movimiento.controls['amount'].value.replace(/,/g, '')
+    );
+
+    this.itaSaludSvc.saveMovimiento(movimiento.value).subscribe({
       next: (response: ApiResponse) => {
         console.log('Respuesta del servidor:', response);
 

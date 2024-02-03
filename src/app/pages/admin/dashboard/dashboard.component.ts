@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { ItaSaludService } from 'src/app/services/ita-salud.service';
 import { ApiResponse } from '../ita-salud/ita-salud.component';
 import {
@@ -11,10 +11,11 @@ export interface Tile {
   rows: number;
   text: string;
 }
-export interface MovimientosFiltered {
-  tipo: string;
-  total: number;
+export interface CalculosMovimiento {
+  ingresos: number;
+  egresos: number;
 }
+
 /**
  * @title Dynamic grid-list
  */
@@ -25,66 +26,77 @@ export interface MovimientosFiltered {
   // standalone: true,
 })
 export class DashboardComponent implements OnInit {
-  constructor(private readonly itaSalSvc: ItaSaludService) {}
-  tiles: Tile[] = [
-    {
-      text: 'Cantidad del mes: 50',
-      cols: 1,
-      rows: 2,
-      color: 'white',
-    },
-    // {
-    //   text: 'Preocupacionales pendientes: 20',
-    //   cols: 1,
-    //   rows: 1,
-    //   color: 'lightgreen',
-    // },
-    // {
-    //   text: 'Exámenes no recurentes del mes: 20',
-    //   cols: 1,
-    //   rows: 1,
-    //   color: 'lightpink',
-    // },
-    // { text: 'Total de exámenes: 50', cols: 1, rows: 1, color: '#DDBDF1' },
-  ];
+  agrupados: any;
   listaMovimientos: Movimiento[] = [];
-  originalListaMovimientos: Movimiento[] = [];
-  listaMovimientosFiltradaByTipo: MovimientosFiltered[] = [];
-
   categorias: CategoriaMovimiento[] = [];
-  ngOnInit(): void {
-    this.itaSalSvc.getMovimientos().subscribe((data: ApiResponse) => {
-      this.listaMovimientos = data.results;
-      this.originalListaMovimientos = this.listaMovimientos;
-      const movimientosAgrupados = this.listaMovimientos.reduce(
-        (result: any, movimiento: any) => {
-          if (!result[movimiento.tipo]) {
-            result[movimiento.tipo] = {
-              tipo: movimiento.tipo,
-              total: 0,
-            };
-          }
-          result[movimiento.tipo].total += movimiento.amount;
-          return result;
-        },
-        {}
-      );
+  diferencia: number = 0;
+  calculosMovimiento: CalculosMovimiento = { ingresos: 0, egresos: 0 };
+  fechaActual: Date = new Date(Date.now());
+  mesSeleccionado: number = this.fechaActual.getMonth() + 1;
+  anioSeleccionado: number = this.fechaActual.getFullYear();
 
-      this.listaMovimientosFiltradaByTipo = Object.values(movimientosAgrupados);
-      console.log('Lista filtrada por tipo->', movimientosAgrupados);
-    });
+  constructor(private readonly itaSalSvc: ItaSaludService) {}
+  ngOnInit(): void {
+    this.onGetAllCategories();
+    this.onGetMovimientosCalculos();
+  }
+  onGetAllCategories(): void {
     this.itaSalSvc
       .getAllCategories()
       .subscribe((data: CategoriaMovimiento[]) => {
         this.categorias = data;
       });
   }
+  onGetMovimientosCalculos(): void {
+    this.itaSalSvc
+      .getMovimientosFilterDate(this.anioSeleccionado, this.mesSeleccionado)
+      .subscribe((data: ApiResponse) => {
+        this.listaMovimientos = data.results;
 
-  filterMovimientos(categoriaId: number): Movimiento[] {
-    return this.originalListaMovimientos.filter(
-      (movimiento) => movimiento.id === categoriaId
-    );
+        // Llama a calcularDiferenciaIngresosEgresos después de obtener los datos
+        this.diferencia = this.calcularDiferenciaIngresosEgresos();
+        console.log('diferencia->', this.diferencia);
+        this.sumarMovimientosPorTipo();
+        const movimientosAgrupados = this.sumarMovimientosPorCategoria(
+          this.listaMovimientos
+        );
+        this.agrupados = this.sumarMovimientosPorCategoria(
+          this.listaMovimientos
+        );
+        console.log('AGRUPADOS->', this.agrupados);
+
+        // Resultado: Un objeto con las categorías como claves y la suma de montos como valores
+        console.log(movimientosAgrupados);
+      });
   }
+
+  sumarMovimientosPorTipo() {
+    this.calculosMovimiento.ingresos = this.listaMovimientos
+      .filter((movimiento) => movimiento.tipo === 'INGRESO')
+      .reduce((total, movimiento) => total + movimiento.amount, 0);
+
+    this.calculosMovimiento.egresos = this.listaMovimientos
+      .filter((movimiento) => movimiento.tipo === 'EGRESO')
+      .reduce((total, movimiento) => total + movimiento.amount, 0);
+  }
+  // Calcular la diferencia entre ingresos y egresos
+  calcularDiferenciaIngresosEgresos(): number {
+    let ingresos = 0;
+    let egresos = 0;
+
+    console.log(this.listaMovimientos);
+    this.listaMovimientos.forEach((movimiento: Movimiento) => {
+      if (movimiento.tipo === 'INGRESO') {
+        ingresos += movimiento.amount;
+      } else if (movimiento.tipo === 'EGRESO') {
+        egresos += movimiento.amount;
+      }
+    });
+
+    const diferencia = ingresos - egresos;
+    return diferencia;
+  }
+
   getStyle(tipo: string) {
     if (tipo === 'INGRESO') {
       return { color: 'green' };
@@ -93,5 +105,29 @@ export class DashboardComponent implements OnInit {
     } else {
       return {}; // Estilo predeterminado
     }
+  }
+  // Un método para formatear las cantidades con el pipe DecimalPipe
+  formatAmount(amount: number): string {
+    // Aquí puedes personalizar el formato según tus necesidades
+    // Por ejemplo, para mostrar dos decimales y usar el separador de miles:
+    return amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+  }
+
+  // Función para agrupar y sumar los movimientos por categoría
+  sumarMovimientosPorCategoria(movimientos: Movimiento[]): {
+    [category: string]: number;
+  } {
+    return movimientos.reduce((agrupados: any, movimiento: Movimiento) => {
+      const categoria = movimiento.category.toString(); // Asegúrate de que la categoría sea una cadena
+
+      if (!agrupados[categoria]) {
+        agrupados[categoria] = 0;
+      }
+
+      agrupados[categoria] += movimiento.amount;
+      console.log('Agrupados->', agrupados);
+
+      return agrupados;
+    }, {});
   }
 }

@@ -1,21 +1,53 @@
 <mat-tab-group>
   <mat-tab label="RESUMENES">
-    <h1>Resúmenes</h1>
-    <mat-grid-list cols="2" rowHeight="2:1">
-      <mat-grid-tile>
-        <h2>ITA SALUD</h2>
-        <ul>
-          <li *ngFor="let tipo of listaMovimientosFiltradaByTipo">
-            Total de
-            <span
-              [ngStyle]="{ color: tipo.tipo === 'INGRESO' ? 'green' : 'red' }"
-            >
-              {{ tipo.tipo }}:
+    <mat-grid-list cols="2:1" rowHeight="2:1">
+      <mat-grid-tile title="ITA SALUD" class="my-flex-container">
+        <h2>Del Mes actual</h2>
+        <mat-card style="background-color: lightgreen" class="my-flex-item">
+          <mat-card-content>
+            <mat-icon style="color: white">attach_money</mat-icon>
+            <h2 style="color: white">INGRESOS</h2>
+            <!-- <h2 style="color: white">Monto: $1000</h2> -->
+            <h2 style="color: white">
+              <span> {{ calculosMovimiento.ingresos | currency }} </span>
+            </h2>
+            <!-- Agrega aquí el contenido adicional según tus necesidades -->
+          </mat-card-content>
+          <br />
+          <br />
+        </mat-card>
 
-              {{ tipo.total | currency }}
-            </span>
-          </li>
-        </ul>
+        <mat-card
+          style="background-color: lightcoral; margin-left: 1rem"
+          class="my-flex-item"
+        >
+          <mat-card-content>
+            <mat-icon style="color: white">money_off</mat-icon>
+            <h2 style="color: white">EGRESOS</h2>
+            <h2 style="color: white">
+              <span> {{ calculosMovimiento.egresos | currency }} </span>
+            </h2>
+            <!-- Agrega aquí el contenido adicional según tus necesidades -->
+          </mat-card-content>
+          <br />
+          <br />
+        </mat-card>
+
+        <mat-card
+          style="background-color: green; margin-left: 1rem"
+          class="my-flex-item"
+        >
+          <mat-card-content>
+            <mat-icon style="color: white">account_balance_wallet</mat-icon>
+            <h2 style="color: white">BALANCE</h2>
+            <h2 style="color: white">
+              <span> {{ diferencia | currency }} </span>
+            </h2>
+            <!-- Agrega aquí el contenido adicional según tus necesidades -->
+          </mat-card-content>
+          <br />
+          <br />
+        </mat-card>
       </mat-grid-tile>
       <mat-grid-tile><H2>INTERNACION DOMICILIARIA</H2></mat-grid-tile>
       <mat-grid-tile>
@@ -27,22 +59,29 @@
   </mat-tab>
   <mat-tab label="ITA SALUD">
     <h1>ITA SALUD</h1>
-    <!-- Contenido del resumen de ITA SALUD -->
-    <!-- <app-resumen-ita-salud></app-resumen-ita-salud>  -->
     <div *ngFor="let categoria of categorias">
-      <h2>{{ categoria.name | titlecase }}</h2>
-      <ul>
-        <li *ngFor="let movimiento of filterMovimientos(categoria.id)">
-          {{ movimiento.description | titlecase }} - {{ movimiento.amount }}
-        </li>
-      </ul>
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>{{ categoria.name }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <!-- <div *ngFor="let elemento of agrupados">
+            Muestra la información del elemento aquí
+            <p>{{ elemento.nombre }}</p>
+            <p>{{ elemento.descripcion }}</p> 
+            Agrega más información según tus necesidades
+          </div> -->
+        </mat-card-content>
+      </mat-card>
     </div>
+
+    <h2>Resumen por Categorías</h2>
   </mat-tab>
   <mat-tab label="INTERNACION DOMICILIARIA">
     <h2>Internación domiciliaria</h2>
     <!-- <app-resumen-internacion-domiciliaria></app-resumen-internacion-domiciliaria>  -->
   </mat-tab>
-  <mat-tab label="PREOCUOACIONALES">
+  <mat-tab label="PREOCUPACIONALES">
     <h2>Preocupacionales</h2>
   </mat-tab>
   <mat-tab label="OTROS">

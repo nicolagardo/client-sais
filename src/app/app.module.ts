@@ -11,8 +11,14 @@ import { HomeModule } from './pages/home/home.module';
 import { SidebarModule } from './shared/components/sidebar/sidebar.module';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
+import { ConfirmarBorradoComponent } from './shared/components/confirmar-borrado/confirmar-borrado.component';
 @NgModule({
-  declarations: [AppComponent, HeaderComponent, FooterComponent],
+  declarations: [
+    AppComponent,
+    HeaderComponent,
+    FooterComponent,
+    ConfirmarBorradoComponent,
+  ],
   imports: [
     BrowserModule,
     AppRoutingModule,

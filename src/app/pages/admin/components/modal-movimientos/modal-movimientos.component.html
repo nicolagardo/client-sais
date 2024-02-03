@@ -6,8 +6,16 @@
       <mat-form-field class="full-width-input">
         <mat-label>Movimiento</mat-label>
         <mat-select formControlName="tipo">
-          <mat-option value="INGRESO">INGRESO</mat-option>
-          <mat-option value="EGRESO">EGRESO</mat-option>
+          <mat-option
+            style="color: white; background-color: lightgreen"
+            value="INGRESO"
+            >INGRESO</mat-option
+          >
+          <mat-option
+            style="color: white; background-color: coral"
+            value="EGRESO"
+            >EGRESO</mat-option
+          >
         </mat-select>
       </mat-form-field>
       <mat-form-field class="full-width-input">
@@ -21,16 +29,17 @@
           </mat-option>
         </mat-select>
       </mat-form-field>
-
       <mat-form-field class="full-width-input">
+        <span matPrefix>$</span>
         <input
           formControlName="amount"
-          type="number"
+          type="text"
           matInput
           placeholder="Monto"
-          required
+          (input)="formatAmount($event)"
         />
       </mat-form-field>
+
       <mat-form-field class="full-width-input">
         <input
           formControlName="description"
@@ -39,14 +48,20 @@
           required
         />
       </mat-form-field>
+      <mat-label>Fecha</mat-label>
+
       <mat-form-field class="full-width-input">
         <input
-          formControlName="date"
-          type="date"
           matInput
-          placeholder="Fecha"
+          formControlName="date"
+          [matDatepicker]="picker"
+          (focus)="picker.open()"
+          readonly
           required
         />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+
+        <mat-datepicker #picker></mat-datepicker>
       </mat-form-field>
     </form>
   </div>

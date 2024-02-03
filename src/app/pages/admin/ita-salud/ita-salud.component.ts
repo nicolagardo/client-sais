@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { DataSource } from '@angular/cdk/collections';
 import { Observable, ReplaySubject } from 'rxjs';
-import { MatTable } from '@angular/material/table';
+import { MatTable, MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { ModalMovimientosComponent } from '../components/modal-movimientos/modal-movimientos.component';
 import { FormBuilder } from '@angular/forms';
@@ -21,53 +21,19 @@ import {
 import { DataService } from 'src/app/services/data.service';
 import { Category } from '../components/ajustes/ajustes.component';
 import { ItaSaludService } from 'src/app/services/ita-salud.service';
-
-const hoy = Date.now();
+import { ConfirmarBorradoComponent } from 'src/app/shared/components/confirmar-borrado/confirmar-borrado.component';
+import { HttpParams } from '@angular/common/http';
+import { MatDatepicker } from '@angular/material/datepicker';
+import { MatPaginator } from '@angular/material/paginator';
 
 export interface ApiResponse {
   count: number;
   results: Movimiento[]; // Reemplaza "Movimiento" con el tipo correcto de tus resultados
 }
-// const categoriaSeleccionada = this.movimientoForm.get('category').value;
-// const categoriaId = this.categorias.find((categoria) => categoria.name === categoriaSeleccionada)?.id;
-
-// const ELEMENT_DATA_MOVEMENTS: Movimiento[] = [
-//   {
-//     tipo: 'EGRESO',
-//     description: 'fotocopias',
-//     category: 'farmacia',
-//     amount: 100,
-//     date: new Date('2023/12/01'),
-//   },
-//   {
-//     tipo: 'INGRESO',
-//     description: 'fotocopias',
-//     category: 'farmacia',
-//     amount: 100,
-//     date: new Date('2023/12/01'),
-//   },
-//   {
-//     tipo: 'EGRESO',
-//     description: 'fotocopias',
-//     category: 'farmacia',
-//     amount: 100,
-//     date: new Date('2023/12/01'),
-//   },
-//   {
-//     tipo: 'EGRESO',
-//     description: 'fotocopias',
-//     category: 'farmacia',
-//     amount: 100,
-//     date: new Date('2023/12/12'),
-//   },
-//   {
-//     tipo: 'EGRESO',
-//     description: 'fotocopias',
-//     category: 'farmacia',
-//     amount: 100,
-//     date: Date.now(),
-//   },
-// ];
+export interface ApiResponseCategories {
+  count: number;
+  results: CategoriaMovimiento[]; // Reemplaza "Movimiento" con el tipo correcto de tus resultados
+}
 
 @Component({
   selector: 'app-ita-salud',
@@ -75,16 +41,23 @@ export interface ApiResponse {
   styleUrls: ['./ita-salud.component.scss'],
 })
 export class ItaSaludComponent implements OnInit {
+  // date: any;
+
   dataMovimientos: ApiResponse = { count: 0, results: [] };
   movimientosTest: Movimiento[] = [];
+  movimientos$!: Observable<Movimiento[]>;
   selected!: Movimiento;
   noHayResultados: boolean = false;
   listaCategoriasMovimientos: CategoriaMovimiento[] = [];
+  filtroFecha: any;
+  fechaActual: Date = new Date(Date.now());
+  mesSeleccionado?: number = this.fechaActual.getMonth() + 1;
+  anioSeleccionado?: number = this.fechaActual.getFullYear();
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+
   constructor(
     private dialog: MatDialog,
-    private fb: FormBuilder,
-    private readonly dataSvc: DataService,
-    private itaSalSrv: ItaSaludService
+    private itaSalSrv: ItaSaludService // private paginator: MatPaginator
   ) {}
 
   ngOnDestroy(): void {
@@ -92,34 +65,83 @@ export class ItaSaludComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.getCategorias();
+    if (this.mesSeleccionado && this.anioSeleccionado) {
+      this.getMovimientosFiltroPorMes(
+        this.anioSeleccionado,
+        this.mesSeleccionado
+      );
+    }
+    this.itaSalSrv.getNuevoMovimientoSubject().subscribe(() => {
+      this.actualizarTabla();
+    });
+  }
+
+  onDeleteMovimiento(id: number): void {
+    this.itaSalSrv.deleteMovimiento(id).subscribe({
+      next: () => {
+        console.log('Movimiento eliminado con éxito');
+        this.getMovimientos();
+      },
+      error(err) {
+        console.log('Error en el delete', err);
+      },
+    });
+  }
+  mapearCategorias() {
+    // Supongamos que dataMovimientos.results es una lista de movimientos con un campo "category" que es el ID de la categoría.
+    this.movimientosTest.forEach((movimiento) => {
+      const categoryMapping = this.listaCategoriasMovimientos.find(
+        (mapping) => mapping.id === movimiento.category
+      );
+      if (categoryMapping) {
+        movimiento.category = categoryMapping.name;
+      }
+    });
+  }
+  actualizarTabla() {
+    this.dataSource.setData(this.dataToDisplay);
+    console.log('valor de data->', this.dataToDisplay);
+
+    this.getMovimientos();
+  }
+  getMovimientos(): any {
+    this.itaSalSrv.getMovimientos().subscribe((data: ApiResponse) => {
+      if (data.count === 0) {
+        this.noHayResultados = true;
+      } else {
+        this.dataMovimientos = data;
+        this.movimientosTest = this.dataMovimientos.results;
+        this.getCategorias();
+        this.mapearCategorias();
+      }
+    });
+  }
+
+  getMovimientosFiltroPorMes(anio: number, mes: number): void {
+    this.itaSalSrv.getMovimientosFilterDate(anio, mes).subscribe({
+      next: (data: ApiResponse) => {
+        if (data.count === 0) {
+          this.noHayResultados = true;
+        } else {
+          this.movimientosTest = data.results;
+          this.getCategorias();
+          this.mapearCategorias();
+          this.dataToDisplay = [...this.movimientosTest];
+        }
+      },
+      error(err) {
+        console.error('Error al filtrar por mes:', err);
+      },
+    });
+  }
+  getCategorias() {
     this.itaSalSrv
       .getAllCategories()
       .subscribe((data: CategoriaMovimiento[]) => {
         this.listaCategoriasMovimientos = data;
-        console.log('Categorias->', this.listaCategoriasMovimientos);
-
-        this.itaSalSrv.getMovimientos().subscribe((data: ApiResponse) => {
-          if (data.count === 0) {
-            this.noHayResultados = true;
-            console.log('en el if');
-          } else {
-            this.dataMovimientos = data;
-            this.movimientosTest = this.dataMovimientos.results;
-
-            // Supongamos que dataMovimientos.results es una lista de movimientos con un campo "category" que es el ID de la categoría.
-            this.movimientosTest.forEach((movimiento) => {
-              const categoryMapping = this.listaCategoriasMovimientos.find(
-                (mapping) => mapping.id === movimiento.category
-              );
-              if (categoryMapping) {
-                movimiento.category = categoryMapping.name;
-              }
-            });
-          }
-        });
       });
   }
-
   ngOnChanges(changes: SimpleChanges): void {
     console.log('en el changes');
 
@@ -128,45 +150,51 @@ export class ItaSaludComponent implements OnInit {
       console.log('En el onChanges en el if');
     }
   }
+  openDeleteConfirmationDialog(elementId: number): void {
+    const dialogRef = this.dialog.open(ConfirmarBorradoComponent, {
+      width: '300px',
+      data: { elementId },
+    });
 
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        // Usuario confirmó el borrado
+        this.onDeleteMovimiento(elementId);
+      }
+    });
+  }
   displayedColumns: string[] = [
+    'date',
     'tipo',
     'description',
     'category',
     'amount',
-    'date',
     'actions',
   ];
-  // dataToDisplay = [...ELEMENT_DATA_MOVEMENTS];
   dataToDisplay = [...this.movimientosTest];
-  // @ViewChild(MatTable) table!: MatTable<Movimiento>;
 
-  dataSource = new ExampleDataSource(this.movimientosTest);
+  dataSource = new MovimientosDataSource(this.movimientosTest, this.paginator);
 
   onOpenModal(movimiento = {}): void {
-    // console.log('movimiento ->', movimiento);
-
     const dialogRef = this.dialog.open(ModalMovimientosComponent, {
       data: { title: 'Formulario', movimiento },
-      // restoreFocus: false,
     });
     console.log('dialogRef->', dialogRef.componentInstance.data.movimiento);
-    // dialogRef.afterClosed().subscribe((result) => {
-    //   if (result) {
-    //     this.dataSource.setData(this.dataToDisplay);
-    //     this.dataSource.connect();
-    //   }
-    // });
-    dialogRef.afterClosed().subscribe((result) => {
-      console.log(`Dialog result: ${result}`); // Pizza!
-    });
 
-    // dialogRef.close('Pizza!');
+    dialogRef.afterClosed().subscribe((result) => {
+      if (this.anioSeleccionado && this.mesSeleccionado) {
+        this.getMovimientosFiltroPorMes(
+          this.anioSeleccionado,
+          this.mesSeleccionado
+        );
+      }
+    });
   }
 
   addData() {
     this.dataToDisplay = [...this.dataToDisplay, this.selected];
     this.dataSource.setData(this.dataToDisplay);
+    console.log('addData->', this.dataToDisplay);
   }
 
   removeData() {
@@ -199,17 +227,72 @@ export class ItaSaludComponent implements OnInit {
   seleccionarFila(fila: any): void {
     this.selected = fila;
   }
+  aplicarFiltroFecha(): void {
+    // Lógica para aplicar el filtro según el valor de 'filtroFecha'
+    switch (this.filtroFecha) {
+      case 'hoy':
+        // Lógica para filtrar por fecha de hoy
+        break;
+      case 'ultimaSemana':
+        // Lógica para filtrar por la última semana
+        break;
+      case 'ultimoMes':
+        // this.fechaActual = new Date(Date.now());
+        // console.log('fechaSeleccionada->', this.fechaActual);
+        this.mesSeleccionado = this.fechaActual.getMonth() + 1; // Suma 1 porque los meses van de 0 a 11
+        this.anioSeleccionado = this.fechaActual.getFullYear();
+        if (this.anioSeleccionado && this.mesSeleccionado) {
+          this.getMovimientosFiltroPorMes(
+            this.anioSeleccionado,
+            this.mesSeleccionado
+          );
+        }
+        break;
+      case 'mesAnterior':
+        this.mesSeleccionado = this.fechaActual.getMonth(); // Suma 1 porque los meses van de 0 a 11
+        this.anioSeleccionado = this.fechaActual.getFullYear();
+        if (this.anioSeleccionado && this.mesSeleccionado) {
+          this.getMovimientosFiltroPorMes(
+            this.anioSeleccionado,
+            this.mesSeleccionado
+          );
+        }
+        break;
+      // Agrega casos adicionales según tus necesidades
+      default:
+        // Lógica predeterminada o manejo de errores
+        break;
+    }
+  }
+
+  aplicarFiltroMesAnio(): void {
+    // Verifica si se seleccionó un mes y un año
+    if (this.mesSeleccionado !== null && this.anioSeleccionado !== null) {
+      // Filtra tus datos según el mes y el año seleccionados
+      // this.getMovimientosFiltroPorMesAnio(); // Ajusta según tu lógica específica
+    }
+  }
+
+  //Configura la paginación en tu método que obtiene los datos
+  // configurarPaginacion(datos: any[]): void {
+  //   this.dataSource.data = datos;
+  //   this.dataSource.paginator = this.paginator;
+  // }
 }
 
-class ExampleDataSource extends DataSource<Movimiento> {
+class MovimientosDataSource extends DataSource<Movimiento> {
   private _dataStream = new ReplaySubject<Movimiento[]>();
+  // private paginator: MatPaginator;
 
-  constructor(initialData: Movimiento[]) {
+  constructor(
+    private initialData: Movimiento[],
+    public paginator: MatPaginator
+  ) {
     super();
-    this.setData(initialData);
   }
 
   connect(): Observable<Movimiento[]> {
+    this.paginator.length = this.initialData.length;
     return this._dataStream;
   }
 
@@ -217,6 +300,10 @@ class ExampleDataSource extends DataSource<Movimiento> {
 
   setData(data: Movimiento[]) {
     this._dataStream.next(data);
-    // console.log('data->', data);
+    console.log('data en paginator', data);
+
+    if (this.paginator) {
+      this.paginator.length = data.length;
+    }
   }
 }
