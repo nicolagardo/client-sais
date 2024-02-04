@@ -11,6 +11,7 @@ import { AjustesComponent } from './components/ajustes/ajustes.component';
 import { PacientesComponent } from './shared/pacientes/pacientes.component';
 import { ProfesionalesComponent } from './shared/profesionales/profesionales.component';
 import { EmpresasComponent } from './shared/empresas/empresas.component';
+import { MAT_DATE_LOCALE } from '@angular/material/core';
 @NgModule({
   declarations: [
     AdminComponent,
@@ -27,6 +28,7 @@ import { EmpresasComponent } from './shared/empresas/empresas.component';
     ReactiveFormsModule,
     FormsModule,
   ],
+  providers: [{ provide: MAT_DATE_LOCALE, useValue: 'es-ES' }],
   exports: [AdminComponent],
 })
 export class AdminModule {}

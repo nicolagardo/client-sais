@@ -38,6 +38,8 @@ export class ModalMovimientosComponent implements OnInit {
   formatAmount(event: any): void {
     let inputValue = event.target.value;
     inputValue = inputValue.replace(/[^0-9.]+/g, ''); // Mantén solo dígitos y el punto decimal
+
+    // Usa un formato que permite varios dígitos enteros y dos decimales
     const formattedValue = this.decimalPipe.transform(inputValue, '1.0-0');
     this.amountControl.setValue(formattedValue, { emitEvent: false });
   }

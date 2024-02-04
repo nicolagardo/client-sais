@@ -10,6 +10,6 @@ export interface Movimiento {
 }
 
 export interface CategoriaMovimiento {
-  id?: number;
+  id: number;
   name: string;
 }

@@ -5,6 +5,9 @@ import {
   CategoriaMovimiento,
   Movimiento,
 } from 'src/app/interfaces/formMovimientos';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { DatePipe } from '@angular/common';
+
 export interface Tile {
   color: string;
   cols: number;
@@ -35,7 +38,23 @@ export class DashboardComponent implements OnInit {
   mesSeleccionado: number = this.fechaActual.getMonth() + 1;
   anioSeleccionado: number = this.fechaActual.getFullYear();
 
-  constructor(private readonly itaSalSvc: ItaSaludService) {}
+  //mobile
+  public colSize = 4;
+  public isMobile: boolean = false;
+  constructor(
+    private readonly itaSalSvc: ItaSaludService,
+    bpObserver: BreakpointObserver,
+    private datePipe: DatePipe
+  ) {
+    bpObserver.observe([Breakpoints.Handset]).subscribe((r) => {
+      this.isMobile = r.matches;
+      if (this.isMobile) {
+        this.colSize = 1;
+      } else {
+        this.colSize = 4;
+      }
+    });
+  }
   ngOnInit(): void {
     this.onGetAllCategories();
     this.onGetMovimientosCalculos();
@@ -45,6 +64,7 @@ export class DashboardComponent implements OnInit {
       .getAllCategories()
       .subscribe((data: CategoriaMovimiento[]) => {
         this.categorias = data;
+        // console.log('categorias->', this.categorias);
       });
   }
   onGetMovimientosCalculos(): void {
@@ -79,6 +99,23 @@ export class DashboardComponent implements OnInit {
       .filter((movimiento) => movimiento.tipo === 'EGRESO')
       .reduce((total, movimiento) => total + movimiento.amount, 0);
   }
+
+  sumarMovimientosPorCategoriav2() {
+    const totalesPorCategoria: { [categoria: string]: number } = {};
+
+    this.listaMovimientos.forEach((movimiento) => {
+      const categoria = movimiento.category;
+
+      if (!totalesPorCategoria[categoria]) {
+        totalesPorCategoria[categoria] = 0;
+      }
+
+      totalesPorCategoria[categoria] += movimiento.amount;
+    });
+
+    console.log('Totales por categoría:', totalesPorCategoria);
+  }
+
   // Calcular la diferencia entre ingresos y egresos
   calcularDiferenciaIngresosEgresos(): number {
     let ingresos = 0;
@@ -129,5 +166,16 @@ export class DashboardComponent implements OnInit {
 
       return agrupados;
     }, {});
+  }
+
+  // Suponiendo que tienes la función sumarMovimientosPorCategoria en tu componente
+  calcularSumasPorCategoria(): { [category: string]: number } {
+    return this.sumarMovimientosPorCategoria(this.listaMovimientos);
+  }
+
+  getCurrentMonth(): string {
+    const currentDate = new Date();
+    const monthName = this.datePipe.transform(currentDate, 'MMMM', 'es');
+    return monthName || ''; // Si monthName es null, devuelve una cadena vacía en su lugar
   }
 }
