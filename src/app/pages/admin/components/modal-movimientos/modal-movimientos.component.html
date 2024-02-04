@@ -36,7 +36,8 @@
           type="text"
           matInput
           placeholder="Monto"
-          (input)="formatAmount($event)"
+          required
+          (input)="onAmountInput($event)"
         />
       </mat-form-field>
 

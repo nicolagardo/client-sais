@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -20,7 +20,7 @@ const mov: any = [];
   selector: 'app-modal-movimientos',
   templateUrl: './modal-movimientos.component.html',
   styleUrls: ['./modal-movimientos.component.scss'],
-  providers: [DecimalPipe], // Asegúrate de incluir DecimalPipe en la lista de providers
+  // providers: [DecimalPipe, { provide: LOCALE_ID, useValue: 'es-AR' }], // Asegúrate de incluir DecimalPipe en la lista de providers
 })
 export class ModalMovimientosComponent implements OnInit {
   categorias: CategoriaMovimiento[] = [];
@@ -35,32 +35,62 @@ export class ModalMovimientosComponent implements OnInit {
     private readonly itaSaludSvc: ItaSaludService,
     private decimalPipe: DecimalPipe
   ) {}
-  formatAmount(event: any): void {
-    let inputValue = event.target.value;
-    inputValue = inputValue.replace(/[^0-9.]+/g, ''); // Mantén solo dígitos y el punto decimal
+  // formatAmount(event: any): void {
+  //   let inputValue = event.target.value;
+  //   // inputValue = inputValue.replace(/[^0-9,]+/g, ''); // Mantén solo dígitos y el punto decimal
 
-    // Usa un formato que permite varios dígitos enteros y dos decimales
-    const formattedValue = this.decimalPipe.transform(inputValue, '1.0-0');
-    this.amountControl.setValue(formattedValue, { emitEvent: false });
+  //   // Usa un formato que permite varios dígitos enteros y dos decimales
+  //   const formattedValue = this.decimalPipe.transform(inputValue, '1.0-0');
+  //   this.movimientoForm['amount'].setValue(formattedValue, { emitEvent: false });
+  // }
+  // onAmountInput(event: any) {
+  //   const inputValue = event.target.value.replace(/\D/g, ''); // Eliminar no dígitos
+  //   const formattedValue = this.decimalPipe.transform(inputValue, '1.2-2'); // Formatear con puntos
+  //   this.movimientoForm.get('amount')!.setValue(formattedValue);
+  // }
+
+  onAmountInput(event: any) {
+    const inputValue = event.target.value.replace(/[^\d,]/g, ''); // Eliminar no dígitos, excepto la coma
+    const formattedValue = this.formatAmount(inputValue);
+    this.movimientoForm.get('amount')!.setValue(formattedValue);
   }
 
-  movimientoForm: FormGroup = this.fb.group({
-    id: this.data ? this.data.movimiento.id : 0,
-    tipo: this.data ? this.data.movimiento.tipo : [''],
-    description: this.data ? this.data.movimiento.description : [''],
-    category: this.data ? this.data.movimiento.category : [''],
-    amount: this.data ? this.amountControl : this.amountControl, //this.data ? this.data.movimiento.amount : [''],
-    date: this.data ? this.data.movimiento.date : [Date.now()],
-  });
+  formatAmount(value: string): string {
+    const parts = value.split(',');
+    const integerPart = parts[0].replace(/\D/g, ''); // Eliminar no dígitos
+    const decimalPart = parts[1] ? `,${parts[1]}` : '';
+
+    const formattedValue = this.decimalPipe.transform(integerPart, '1.0-0');
+    console.log('formatedVlue->', formattedValue);
+
+    return `${formattedValue}${decimalPart}`;
+  }
+
+  movimientoForm: FormGroup<any> =
+    this.fb.group({
+      id: this.data ? this.data.movimiento.id : 0,
+      tipo: this.data ? this.data.movimiento.tipo : [''],
+      description: this.data ? this.data.movimiento.description : [''],
+      category: this.data ? this.data.movimiento.category : [''],
+      amount: this.data ? this.data.movimiento.amount : ['0'], // this.amountControl, //this.data ? this.data.movimiento.amount : [''],
+      date: this.data ? this.data.movimiento.date : [Date.now()],
+    }) ?? this.fb.group({});
 
   onChangeMov(row: Movimiento): void {
     this.dataSvc.setRow(row);
   }
-  // aaa = new Movimiento
   onSave(movimiento: FormGroup): void {
-    movimiento.controls['amount'].setValue(
-      movimiento.controls['amount'].value.replace(/,/g, '')
-    );
+    console.log('movimiento value->', movimiento.value);
+
+    const amountValue = movimiento.value['amount'];
+
+    // Eliminar los puntos del valor del monto
+    const formattedAmount = amountValue.replace(/\./g, '');
+
+    // Asignar el nuevo valor formateado al campo 'amount'
+    movimiento.get('amount')!.setValue(formattedAmount);
+
+    console.log('control', movimiento.controls['amount']);
 
     this.itaSaludSvc.saveMovimiento(movimiento.value).subscribe({
       next: (response: ApiResponse) => {

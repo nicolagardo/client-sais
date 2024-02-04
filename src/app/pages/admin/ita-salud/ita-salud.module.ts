@@ -1,5 +1,5 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { LOCALE_ID, NgModule } from '@angular/core';
+import { CommonModule, DecimalPipe } from '@angular/common';
 
 import { ItaSaludRoutingModule } from './ita-salud-routing.module';
 import { ItaSaludComponent } from './ita-salud.component';
@@ -14,6 +14,11 @@ import { FormsModule } from '@angular/forms';
     MaterialModule,
     MatTooltipModule,
     FormsModule,
+  ],
+  providers: [
+    // DecimalPipe,
+    // { provide: MAT_DATE_LOCALE, useValue: 'es-AR' },
+    { provide: LOCALE_ID, useValue: 'es-AR' },
   ],
 })
 export class ItaSaludModule {}

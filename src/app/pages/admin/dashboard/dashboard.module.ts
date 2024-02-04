@@ -9,6 +9,10 @@ import { MAT_DATE_LOCALE } from '@angular/material/core';
 @NgModule({
   declarations: [DashboardComponent],
   imports: [CommonModule, DashboardRoutingModule, MaterialModule],
-  providers: [DatePipe, { provide: MAT_DATE_LOCALE, useValue: 'es-ES' }],
+  providers: [
+    DatePipe,
+    // { provide: MAT_DATE_LOCALE, useValue: 'es-AR' },
+    // { provide: LOCALE_ID, useValue: 'es-AR' },
+  ],
 })
 export class DashboardModule {}

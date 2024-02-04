@@ -1,4 +1,4 @@
-<h1>Ingresos y Egresos</h1>
+<h1 class="mat-h1">Registrar Ingresos y Egresos de dinero</h1>
 <!-- <ng-container *ngIf="movimientos$ | async as movimientos; else loading"> -->
 <div class="demo-button-container">
   <button
@@ -73,7 +73,7 @@
   <ng-container matColumnDef="amount">
     <th mat-header-cell *matHeaderCellDef>Monto</th>
     <td mat-cell *matCellDef="let element">
-      {{ element.amount | currency }}
+      {{ element.amount | currency : "$" }}
     </td>
   </ng-container>
 

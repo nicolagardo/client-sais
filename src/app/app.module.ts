@@ -12,6 +12,7 @@ import { SidebarModule } from './shared/components/sidebar/sidebar.module';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { ConfirmarBorradoComponent } from './shared/components/confirmar-borrado/confirmar-borrado.component';
+import { MAT_DATE_LOCALE } from '@angular/material/core';
 @NgModule({
   declarations: [
     AppComponent,
@@ -29,7 +30,11 @@ import { ConfirmarBorradoComponent } from './shared/components/confirmar-borrado
     CommonModule,
     HttpClientModule,
   ],
-  // providers: [{ provide: LOCALE_ID, useValue: 'es' }],
+  providers: [
+    // { provide: LOCALE_ID, useValue: 'es' }
+    // { provide: MAT_DATE_LOCALE, useValue: 'es-AR' },
+    { provide: LOCALE_ID, useValue: 'es-AR' },
+  ],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

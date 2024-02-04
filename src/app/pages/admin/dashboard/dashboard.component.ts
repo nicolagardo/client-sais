@@ -175,7 +175,7 @@ export class DashboardComponent implements OnInit {
 
   getCurrentMonth(): string {
     const currentDate = new Date();
-    const monthName = this.datePipe.transform(currentDate, 'MMMM', 'es');
+    const monthName = this.datePipe.transform(currentDate, 'MMMM', 'es-AR');
     return monthName || ''; // Si monthName es null, devuelve una cadena vacía en su lugar
   }
 }
