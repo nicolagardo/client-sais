@@ -1,0 +1,17 @@
+/* En tu archivo de estilos global (styles.css o styles.scss) */
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    text-decoration: none;
+    color: #333; /* Cambia el color según tus preferencias */
+  }
+  
+  .menu-item:hover {
+    background-color: #eee; /* Cambia el color de fondo al pasar el ratón */
+  }
+  
+  .nav-link {
+    margin-left: 10px;
+  }
+  

@@ -1,5 +1,5 @@
 <mat-nav-list>
-  <a mat-list-item routerLink="/admin/dashboard">
+  <a mat-list-item routerLink="/admin/dashboard" class="menu-item">
     <mat-icon> insert_chart_outlined </mat-icon>
     <span class="nav-link">Escritorio</span>
   </a>
@@ -100,7 +100,18 @@
     <mat-icon> people </mat-icon>
     <span class="nav-link">Preocupacionales</span>
   </a> -->
-  <a mat-list-item routerLink="/login" (click)="onExit()">
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title> Configuraciones</mat-panel-title>
+      <!-- <mat-panel-description> Ingreso Egreso </mat-panel-description> -->
+    </mat-expansion-panel-header>
+    <a mat-list-item routerLink="/admin/configurcion">
+      <mat-icon> settings </mat-icon>
+      <span class="nav-link">Gestionar</span>
+    </a>
+  </mat-expansion-panel>
+
+  <a mat-list-item routerLink="/login" (click)="onExit()" class="menu-item">
     <mat-icon> exit_to_app </mat-icon>
     <span class="nav-link">Salir</span>
   </a>
