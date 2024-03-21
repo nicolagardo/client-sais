@@ -1,0 +1,13 @@
+.homeComponent {
+    --background: linear-gradient(to right, #ff7e5f, #feb47b); /* Cambia los colores según lo necesites */
+    width: 100%;
+    height: 100%;
+
+     /* Fallback para navegadores que no soportan degradados */
+  background-color: #4e4376; /* Fondo degradado si no se puede mostrar */
+  background-image: linear-gradient(to right, #2b5876, #4e4376); /* Degradado */
+
+  /* Otras propiedades para ajustar el aspecto */
+  color: #fff; /* Color del texto */
+  padding: 20px; /* Espaciado interior */
+  }

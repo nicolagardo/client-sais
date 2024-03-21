@@ -2,9 +2,9 @@ mat-grid-tile {
     background: rgb(195, 193, 193);
   }
 
-  mat-tab div{
-    background: azure;
-  }
+  // mat-tab div{
+  //   // background: azure;
+  // }
   /* Cambia a una sola columna en un punto de quiebre específico */
 // @media screen and (max-width: 768px) {
 //   mat-grid-list {
@@ -20,4 +20,16 @@ mat-grid-tile {
 .my-flex-item {
   flex: 0 1 calc(33.33% - 10px); /* Ajusta el ancho y el espacio entre elementos según sea necesario */
   margin-bottom: 10px;
+}
+.card{
+  max-width: 10rem;
+  // background-color: #E6E6FA;
+
+}
+
+.mat-tab-style{
+  background-color: #E6E6FA;
+}
+.wrapper {
+  background-color: #E6E6FA;
 }

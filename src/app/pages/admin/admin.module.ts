@@ -12,6 +12,9 @@ import { PacientesComponent } from './shared/pacientes/pacientes.component';
 import { ProfesionalesComponent } from './shared/profesionales/profesionales.component';
 import { EmpresasComponent } from './shared/empresas/empresas.component';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { GraficoComponent } from './components/grafico/grafico.component';
+
 @NgModule({
   declarations: [
     AdminComponent,
@@ -20,13 +23,16 @@ import { MAT_DATE_LOCALE } from '@angular/material/core';
     PacientesComponent,
     ProfesionalesComponent,
     EmpresasComponent,
+    // GraficoComponent,
   ],
+
   imports: [
     CommonModule,
     AdminRoutingModule,
     MaterialModule,
     ReactiveFormsModule,
     FormsModule,
+    MatSnackBarModule,
   ],
   providers: [
     DecimalPipe,

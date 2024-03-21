@@ -1,112 +1,114 @@
-<mat-tab-group>
-  <mat-tab label="RESUMENES">
-    <mat-grid-list cols="colSize" row="2" rowHeight="2:1">
-      <mat-grid-tile rowspan="2" title="ITA SALUD" class="">
-        <mat-grid-tile-header>
-          <h1>
-            ITA SALUD - Balance del mes: {{ getCurrentMonth() | titlecase }}
-          </h1>
-        </mat-grid-tile-header>
+<div class="wrapper">
+  <mat-tab-group [backgroundColor]="'accent'">
+    <mat-tab label="RESUMENES">
+      <mat-grid-list cols="1" rowHeight="10rem">
+        <mat-grid-tile rowspan="2" title="ITA SALUD" class="">
+          <mat-grid-tile-header>
+            <h1>
+              ITA SALUD - Balance del mes: {{ getCurrentMonth() | titlecase }}
+            </h1>
+          </mat-grid-tile-header>
 
-        <mat-grid-tile-footer> </mat-grid-tile-footer>
-        <mat-card style="background-color: lightgreen" class="my-flex-item">
+          <mat-grid-tile-footer> </mat-grid-tile-footer>
+          <mat-card style="background-color: lightgreen" class="my-flex-item">
+            <mat-card-content>
+              <mat-icon style="color: white">attach_money</mat-icon>
+              <h2 style="color: white">INGRESOS</h2>
+              <!-- <h2 style="color: white">Monto: $1000</h2> -->
+              <h2 style="color: white">
+                <span *ngIf="datosMoviemiento; else loading">
+                  {{ calculosMovimiento.ingresos | currency : "$" }}
+                </span>
+              </h2>
+              <!-- Agrega aquí el contenido adicional según tus necesidades -->
+            </mat-card-content>
+            <br />
+            <br />
+          </mat-card>
+
+          <mat-card
+            style="background-color: lightcoral; margin-left: 1rem"
+            class="my-flex-item"
+          >
+            <mat-card-content>
+              <mat-icon style="color: white">money_off</mat-icon>
+              <h2 style="color: white">EGRESOS</h2>
+              <h2 style="color: white">
+                <span *ngIf="datosMoviemiento; else loading">
+                  {{ calculosMovimiento.egresos | currency : "$" }}
+                </span>
+              </h2>
+              <!-- Agrega aquí el contenido adicional según tus necesidades -->
+            </mat-card-content>
+            <br />
+            <br />
+          </mat-card>
+
+          <mat-card
+            style="background-color: rgb(33, 25, 239); margin-left: 1rem"
+            class="my-flex-item"
+          >
+            <mat-card-content>
+              <mat-icon style="color: white">account_balance_wallet</mat-icon>
+              <h2 style="color: white">SALDO</h2>
+              <h2 style="color: white">
+                <span *ngIf="datosMoviemiento; else loading">
+                  {{ diferencia | currency : "$" }}
+                </span>
+              </h2>
+              <!-- Agrega aquí el contenido adicional según tus necesidades -->
+            </mat-card-content>
+            <br />
+            <br />
+          </mat-card>
+        </mat-grid-tile>
+        <mat-grid-tile><H2>INTERNACION DOMICILIARIA</H2></mat-grid-tile>
+        <mat-grid-tile>
+          <h2>PREOCUPACIONALES</h2>
+        </mat-grid-tile>
+        <mat-grid-tile><h2>OTROS</h2></mat-grid-tile>
+      </mat-grid-list>
+      <!-- <app-resumen-ita-salud></app-resumen-ita-salud>  -->
+    </mat-tab>
+    <mat-tab label="ITA SALUD">
+      <h1>ITA SALUD</h1>
+      <h2>Resumen por Categorías</h2>
+
+      <div *ngFor="let categoria of categorias">
+        <mat-card class="card">
+          <mat-card-header>
+            <mat-card-title>{{ categoria.name | titlecase }}</mat-card-title>
+          </mat-card-header>
           <mat-card-content>
-            <mat-icon style="color: white">attach_money</mat-icon>
-            <h2 style="color: white">INGRESOS</h2>
-            <!-- <h2 style="color: white">Monto: $1000</h2> -->
-            <h2 style="color: white">
-              <span> {{ calculosMovimiento.ingresos | currency : "$" }} </span>
-            </h2>
-            <!-- Agrega aquí el contenido adicional según tus necesidades -->
+            <h3>
+              {{
+                calcularSumasPorCategoria()[categoria.id] || 0 | currency : "$"
+              }}
+            </h3>
+            <!-- Agrega más información según tus necesidades -->
           </mat-card-content>
-          <br />
-          <br />
         </mat-card>
-
-        <mat-card
-          style="background-color: lightcoral; margin-left: 1rem"
-          class="my-flex-item"
-        >
-          <mat-card-content>
-            <mat-icon style="color: white">money_off</mat-icon>
-            <h2 style="color: white">EGRESOS</h2>
-            <h2 style="color: white">
-              <span> {{ calculosMovimiento.egresos | currency : "$" }} </span>
-            </h2>
-            <!-- Agrega aquí el contenido adicional según tus necesidades -->
-          </mat-card-content>
-          <br />
-          <br />
-        </mat-card>
-
-        <mat-card
-          style="background-color: rgb(33, 25, 239); margin-left: 1rem"
-          class="my-flex-item"
-        >
-          <mat-card-content>
-            <mat-icon style="color: white">account_balance_wallet</mat-icon>
-            <h2 style="color: white">BALANCE</h2>
-            <h2 style="color: white">
-              <span>
-                {{ diferencia | currency : "$" }}
-              </span>
-            </h2>
-            <!-- Agrega aquí el contenido adicional según tus necesidades -->
-          </mat-card-content>
-          <br />
-          <br />
-        </mat-card>
-      </mat-grid-tile>
-      <mat-grid-tile><H2>INTERNACION DOMICILIARIA</H2></mat-grid-tile>
-      <mat-grid-tile>
-        <h2>PREOCUPACIONALES</h2>
-      </mat-grid-tile>
-      <mat-grid-tile><h2>OTROS</h2></mat-grid-tile>
-    </mat-grid-list>
-    <!-- <app-resumen-ita-salud></app-resumen-ita-salud>  -->
-  </mat-tab>
-  <mat-tab label="ITA SALUD">
-    <h1>ITA SALUD</h1>
-    <h2>Resumen por Categorías</h2>
-
-    <div *ngFor="let categoria of categorias">
+        <br />
+      </div>
       <mat-card>
-        <mat-card-header>
-          <mat-card-title>{{ categoria.name | titlecase }}</mat-card-title>
-        </mat-card-header>
         <mat-card-content>
-          <p>
-            Suma de movimientos:
-            {{
-              calcularSumasPorCategoria()[categoria.id] || 0 | currency : "$"
-            }}
-          </p>
-          <!-- Agrega más información según tus necesidades -->
+          <app-grafico [single]="datosCategorias!"></app-grafico>
         </mat-card-content>
       </mat-card>
-      <br />
-    </div>
-  </mat-tab>
-  <mat-tab label="INTERNACION DOMICILIARIA">
-    <h2>Internación domiciliaria</h2>
-    <!-- <app-resumen-internacion-domiciliaria></app-resumen-internacion-domiciliaria>  -->
-  </mat-tab>
-  <mat-tab label="PREOCUPACIONALES">
-    <h2>Preocupacionales</h2>
-  </mat-tab>
-  <mat-tab label="OTROS">
-    <h2>Otros</h2>
-    <!-- <app-resumen-internacion-domiciliaria></app-resumen-internacion-domiciliaria>  -->
-  </mat-tab>
-</mat-tab-group>
-
-<!-- <mat-grid-list cols="2" rowHeight="0.5rem">
-  <mat-grid-tile
-    *ngFor="let tile of tiles"
-    [colspan]="tile.cols"
-    [rowspan]="tile.rows"
-    [style.background]="tile.color"
-  >
-    {{ tile.text }}
-  </mat-grid-tile>
-</mat-grid-list> -->
+    </mat-tab>
+    <mat-tab label="INTERNACION DOMICILIARIA">
+      <h2>Internación domiciliaria</h2>
+      <!-- <app-resumen-internacion-domiciliaria></app-resumen-internacion-domiciliaria>  -->
+    </mat-tab>
+    <mat-tab label="PREOCUPACIONALES">
+      <h2>Preocupacionales</h2>
+    </mat-tab>
+    <mat-tab label="OTROS">
+      <h2>Otros</h2>
+      <!-- <app-resumen-internacion-domiciliaria></app-resumen-internacion-domiciliaria>  -->
+    </mat-tab>
+  </mat-tab-group>
+</div>
+<ng-template #loading>
+  <div><mat-spinner color="accent"></mat-spinner></div>
+</ng-template>

@@ -10,7 +10,7 @@ import { MedicalSpecialty } from 'src/app/interfaces/medicalSpeciality';
 export const pacientes: Patient[] = [
   {
     id: 1,
-    dni: '29456789',
+    dni: '33123456',
     role: UserRole.PATIENT,
     lastName: 'Lopez',
     firstName: 'Jose',
@@ -33,7 +33,7 @@ export const pacientes: Patient[] = [
   },
   {
     id: 3,
-    dni: '29456789',
+    dni: '445555666',
     role: UserRole.PATIENT,
     lastName: 'Gonzalez',
     firstName: 'Laura',
@@ -44,7 +44,7 @@ export const pacientes: Patient[] = [
   },
   {
     id: 4,
-    dni: '29456789',
+    dni: '35666741',
     role: UserRole.PATIENT,
     lastName: 'Fernandez',
     firstName: 'Maria',
@@ -55,7 +55,7 @@ export const pacientes: Patient[] = [
   },
   {
     id: 5,
-    dni: '29456789',
+    dni: '41321456',
     role: UserRole.PATIENT,
     lastName: 'Riquelme',
     firstName: 'Marcos',
@@ -66,7 +66,7 @@ export const pacientes: Patient[] = [
   },
   {
     id: 6,
-    dni: '29456789',
+    dni: '42789000',
     role: UserRole.PATIENT,
     lastName: 'Acosta',
     firstName: 'Leandro',

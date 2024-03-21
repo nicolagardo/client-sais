@@ -1,17 +1,25 @@
-// :host {
-//   background-color: #ac0a0a; /* Cambia el color según tu preferencia */
+.container {
+  background: #E6E6FA; /* Cambia el color según tu preferencia */
+  padding-bottom: 16px;
+}
+/* Estilo personalizado para el mat-select */
+// ::ng-deep {
+//   background-color: #960909; /* Color gris suave */
+// }
+// .container mat-form-field{
+//   background-color: #b0a8a8;
 // }
 .demo-table {
   width: 100%;
 }
 
-.demo-button-container {
-  padding-bottom: 16px;
-  // background-color: #616ddd;
-  // mat-form-field mat-select {
-  //   background-color: #fff;
-  // }
-}
+// .demo-button-container {
+  
+//   // background-color: #616ddd;
+//   // mat-form-field mat-select {
+//   //   background-color: #fff;
+//   // }
+// }
 
 .demo-button + .demo-button {
   margin-left: 8px;
@@ -53,4 +61,53 @@
 
 .grey-text {
   color: grey;
+}
+.bold-text {
+  font-weight: bold;
+  opacity: 0.7; /* Reducir la opacidad para un efecto menos intenso */
+
+}
+
+// ::ng-deep .mat-select-panel {
+//   background-color: #ffffff; // Cambia el color de fondo del panel del select
+// }
+
+// ::ng-deep .mat-option {
+//   color: #000000; // Cambia el color del texto de las opciones del select
+// }
+
+// ::ng-deep .mat-option:hover {
+//   background-color: #eeeeee; // Cambia el color de fondo al pasar el ratón sobre las opciones del select
+// }
+
+// ::ng-deep .mat-option.mat-selected {
+//   background-color: #cccccc; // Cambia el color de fondo de la opción seleccionada del select
+// }
+// .selectMovimientos{
+//   background-color: #ffffff; // Cambia el color de fondo del panel del select
+
+// }
+
+.mat-mdc-select-panel {
+  background-color: rgba(255, 0, 0, 0.5);
+}
+
+.spinner {
+  margin: 0 10px;
+  display: flex;
+  align-content: center;
+  align-items: center;
+  height: 60px;
+
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center; /* Centra horizontalmente */
+  // align-items: center; /* Centra verticalmente */
+  height: 10vh; /* Altura del contenedor (ajústala según tus necesidades) */
+}
+
+tr.element-row:hover {
+  background: whitesmoke;
 }

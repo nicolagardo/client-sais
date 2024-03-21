@@ -1,11 +1,10 @@
 <h2 mat-dialog-title>{{ data?.title }}</h2>
-<!-- <button mat-raised-button>cambiar</button> -->
 <mat-dialog-content>
   <div class="modal-form">
     <form [formGroup]="movimientoForm">
       <mat-form-field class="full-width-input">
         <mat-label>Movimiento</mat-label>
-        <mat-select formControlName="tipo">
+        <mat-select formControlName="pepe">
           <mat-option
             style="color: white; background-color: lightgreen"
             value="INGRESO"
@@ -18,14 +17,21 @@
           >
         </mat-select>
       </mat-form-field>
-      <mat-form-field class="full-width-input">
+      <mat-spinner
+        *ngIf="dataCargando"
+        diameter="16"
+        color="accent"
+      ></mat-spinner>
+
+      <mat-form-field class="full-width-input" *ngIf="!dataCargando">
         <mat-label>Categoría</mat-label>
         <mat-select formControlName="category">
           <mat-option
             *ngFor="let categoria of categorias"
             [value]="categoria.id"
+            required
           >
-            {{ categoria.name }}
+            {{ categoria.name | titlecase }}
           </mat-option>
         </mat-select>
       </mat-form-field>
@@ -49,12 +55,13 @@
           required
         />
       </mat-form-field>
-      <mat-label>Fecha</mat-label>
+      <!-- <mat-label>Fecha</mat-label> -->
 
       <mat-form-field class="full-width-input">
         <input
           matInput
           formControlName="date"
+          placeholder="Fecha"
           [matDatepicker]="picker"
           (focus)="picker.open()"
           readonly
@@ -76,6 +83,7 @@
     (click)="onSave(movimientoForm)"
     cdkFocusInitial
     [disabled]="!movimientoForm.valid"
+    [disabled]="dataCargando"
   >
     Guardar
   </button>

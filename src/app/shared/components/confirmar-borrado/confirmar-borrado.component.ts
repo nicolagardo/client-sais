@@ -8,9 +8,16 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
     <mat-dialog-content>
       <p>¿Estás seguro de que quieres borrar este elemento?</p>
     </mat-dialog-content>
-    <mat-dialog-actions>
+    <mat-dialog-actions align="end">
       <button mat-button mat-dialog-close>No</button>
-      <button mat-button [mat-dialog-close]="true" cdkFocusInitial>Sí</button>
+      <button
+        mat-button
+        [mat-dialog-close]="true"
+        cdkFocusInitial
+        color="accent"
+      >
+        Sí
+      </button>
     </mat-dialog-actions>
   `,
 })

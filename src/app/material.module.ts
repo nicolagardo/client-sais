@@ -19,7 +19,8 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatPaginatorModule } from '@angular/material/paginator';
-
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 const myModules = [
   MatToolbarModule,
   MatSidenavModule,
@@ -36,12 +37,10 @@ const myModules = [
   MatOptionModule,
   MatInputModule,
   MatCardModule,
-  MatFormFieldModule,
   MatInputModule,
   MatAutocompleteModule,
   MatExpansionModule,
   MatIconModule,
-  MatFormFieldModule,
   MatInputModule,
   MatButtonModule,
   MatDatepickerModule,
@@ -49,6 +48,8 @@ const myModules = [
   MatSlideToggleModule,
   MatTabsModule,
   MatPaginatorModule,
+  MatProgressSpinnerModule,
+  MatProgressBarModule,
 ];
 
 @NgModule({

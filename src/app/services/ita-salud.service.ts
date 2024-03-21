@@ -5,9 +5,14 @@ import {
   HttpParams,
   HttpResponse,
 } from '@angular/common/http';
-import { Observable, Subject, catchError, throwError } from 'rxjs';
+import { Observable, Subject, catchError, tap, throwError } from 'rxjs';
 import { ApiResponse } from '../pages/admin/ita-salud/ita-salud.component';
-import { CategoriaMovimiento, Movimiento } from '../interfaces/formMovimientos';
+import {
+  ApiResponseMovimientoCatNom,
+  CategoriaMovimiento,
+  Movimiento,
+  MovimientoCatNombreDTO,
+} from '../interfaces/formMovimientos';
 import { FormGroup } from '@angular/forms';
 // const URLAPI = 'http://localhost:8080/api/movimientos/';
 @Injectable({
@@ -15,7 +20,7 @@ import { FormGroup } from '@angular/forms';
 })
 export class ItaSaludService {
   private apiUrl = 'http://localhost:8080/api/movimientos/';
-  private nuevoMovimientoSubject = new Subject<void>();
+  private _nuevoMovimientoSubject$ = new Subject<void>();
   private nuevaCategoriaSubject = new Subject<void>();
   constructor(private http: HttpClient) {}
 
@@ -28,17 +33,25 @@ export class ItaSaludService {
     if (movimiento.id) {
       // Realiza una actualización (PUT)
       console.log('edit');
-      return this.putMovimiento(movimiento, movimiento.id);
+      // this._nuevoMovimientoSubject$.next(movimiento);
+      return this.putMovimiento(movimiento, movimiento.id).pipe(
+        tap(() => {
+          this._nuevoMovimientoSubject$.next();
+        })
+      );
     } else {
       // Realiza una creación (POST)
       console.log('create');
-
-      return this.setMovimiento(movimiento);
+      return this.setMovimiento(movimiento).pipe(
+        tap(() => {
+          this._nuevoMovimientoSubject$.next();
+        })
+      );
     }
   }
 
   setMovimiento(data: Movimiento): Observable<ApiResponse> {
-    this.nuevoMovimientoSubject.next();
+    this._nuevoMovimientoSubject$.next();
 
     return this.http.post<ApiResponse>(`${this.apiUrl}create`, data);
   }
@@ -47,7 +60,11 @@ export class ItaSaludService {
   }
 
   deleteMovimiento(id: number): Observable<ApiResponse> {
-    return this.http.delete<ApiResponse>(`${this.apiUrl}delete/${id}`);
+    return this.http.delete<ApiResponse>(`${this.apiUrl}delete/${id}`).pipe(
+      tap(() => {
+        this._nuevoMovimientoSubject$.next();
+      })
+    );
   }
 
   getAllCategories(): Observable<CategoriaMovimiento[]> {
@@ -55,8 +72,14 @@ export class ItaSaludService {
       `${this.apiUrl}getAllCategories`
     );
   }
-  getNuevoMovimientoSubject() {
-    return this.nuevoMovimientoSubject.asObservable();
+  getNuevoMovimientoSubject$() {
+    console.log('AS OBSERVBLE->', this._nuevoMovimientoSubject$);
+    return this._nuevoMovimientoSubject$;
+    // .pipe(
+    //   tap(()=>{
+
+    //   })
+    // )
   }
 
   getMovimientosFilterDate(anio: number, mes: number): Observable<ApiResponse> {
@@ -66,6 +89,25 @@ export class ItaSaludService {
     return this.http.get<ApiResponse>(`${this.apiUrl}filtrarPorMes`, {
       params,
     });
+  }
+
+  getMovimientosFiltroMesDia(
+    anio: number,
+    mes: number,
+    diaInicio: number,
+    diaFin: number
+  ): Observable<ApiResponseMovimientoCatNom> {
+    const params = new HttpParams()
+      .set('anio', anio.toString())
+      .set('mes', mes.toString())
+      .set('diaInicio', diaInicio.toString())
+      .set('diaFin', diaFin.toString());
+    return this.http.get<ApiResponseMovimientoCatNom>(
+      `${this.apiUrl}filtrarPorMesDia`,
+      {
+        params,
+      }
+    );
   }
 
   enviarCategoria(cat: CategoriaMovimiento) {

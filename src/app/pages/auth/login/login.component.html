@@ -1,1 +1,28 @@
-<p>login works!</p>
+<div class="login-form">
+  <mat-card>
+    <mat-card-content>
+      <h1>Iniciar Sesión</h1>
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+        <mat-form-field class="full-width-input">
+          <input
+            type="text"
+            formControlName="username"
+            matInput
+            placeholder="Email"
+            required
+          />
+        </mat-form-field>
+        <mat-form-field class="full-width-input">
+          <input
+            type="password"
+            formControlName="password"
+            matInput
+            placeholder="Contraseña"
+            required
+          />
+        </mat-form-field>
+        <button type="submit" mat-raised-button color="primary">Enviar</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

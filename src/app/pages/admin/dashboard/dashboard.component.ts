@@ -7,6 +7,7 @@ import {
 } from 'src/app/interfaces/formMovimientos';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { DatePipe } from '@angular/common';
+import { GraficoComponent } from '../components/grafico/grafico.component';
 
 export interface Tile {
   color: string;
@@ -17,6 +18,10 @@ export interface Tile {
 export interface CalculosMovimiento {
   ingresos: number;
   egresos: number;
+}
+export interface DatosCategoria {
+  name: string;
+  value: number;
 }
 
 /**
@@ -29,6 +34,7 @@ export interface CalculosMovimiento {
   // standalone: true,
 })
 export class DashboardComponent implements OnInit {
+  datosCategorias?: DatosCategoria[];
   agrupados: any;
   listaMovimientos: Movimiento[] = [];
   categorias: CategoriaMovimiento[] = [];
@@ -37,6 +43,7 @@ export class DashboardComponent implements OnInit {
   fechaActual: Date = new Date(Date.now());
   mesSeleccionado: number = this.fechaActual.getMonth() + 1;
   anioSeleccionado: number = this.fechaActual.getFullYear();
+  datosMoviemiento: boolean = false;
 
   //mobile
   public colSize = 4;
@@ -64,7 +71,8 @@ export class DashboardComponent implements OnInit {
       .getAllCategories()
       .subscribe((data: CategoriaMovimiento[]) => {
         this.categorias = data;
-        // console.log('categorias->', this.categorias);
+        console.log('categorias 1->', this.categorias);
+        this.cargarDatosCategorias();
       });
   }
   onGetMovimientosCalculos(): void {
@@ -83,7 +91,10 @@ export class DashboardComponent implements OnInit {
         this.agrupados = this.sumarMovimientosPorCategoria(
           this.listaMovimientos
         );
-        console.log('AGRUPADOS->', this.agrupados);
+        this.datosMoviemiento = true;
+        // this.cargarDatosCategorias();
+
+        // console.log('AGRUPADOS->', this.agrupados);
 
         // Resultado: Un objeto con las categorías como claves y la suma de montos como valores
         console.log(movimientosAgrupados);
@@ -162,7 +173,7 @@ export class DashboardComponent implements OnInit {
       }
 
       agrupados[categoria] += movimiento.amount;
-      console.log('Agrupados->', agrupados);
+      // console.log('Agrupados->', agrupados);
 
       return agrupados;
     }, {});
@@ -177,5 +188,28 @@ export class DashboardComponent implements OnInit {
     const currentDate = new Date();
     const monthName = this.datePipe.transform(currentDate, 'MMMM', 'es-AR');
     return monthName || ''; // Si monthName es null, devuelve una cadena vacía en su lugar
+  }
+
+  cargarDatosCategorias(): void {
+    console.log('categorias->', this.categorias);
+
+    // Se calculan las sumas por categoría
+    const sumasPorCategoria = this.calcularSumasPorCategoria();
+
+    // Se inicializa el array de datos de categorías
+    this.datosCategorias = [];
+
+    // Se itera sobre las categorías y se agrega la suma correspondiente al array de datos de categorías
+    Object.keys(sumasPorCategoria).forEach((categoria) => {
+      const suma = sumasPorCategoria[categoria];
+      const element: DatosCategoria = {
+        name: categoria.toUpperCase(),
+        value: suma,
+      }; // Asegúrate de que 'categoria' ya sea el nombre de la categoría
+      this.datosCategorias!.push(element);
+    });
+
+    // console.log('sumasPorCat->', sumasPorCategoria);
+    // console.log('datosCat->', this.datosCategorias);
   }
 }

@@ -1,4 +1,6 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -6,12 +8,23 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
   styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent implements OnInit {
-  isAdmin = true;
+  isAdmin = false;
   @Output() toggleSidenav = new EventEmitter<void>();
-  constructor() {}
+  constructor(private router: Router, private authSvc: AuthService) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.authSvc.isAdmin$.subscribe((isAdmin) => {
+      this.isAdmin = isAdmin;
+    });
+  }
   onToggleSidenav() {
     this.toggleSidenav.emit();
+  }
+
+  onLogOut() {
+    this.authSvc.setAdmin(false);
+
+    // this.isAdmin = !this.isAdmin;
+    this.router.navigate(['']);
   }
 }
