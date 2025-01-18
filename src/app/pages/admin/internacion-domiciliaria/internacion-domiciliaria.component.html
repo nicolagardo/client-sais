@@ -1,1 +1,136 @@
-<p>internacion-domiciliaria works!</p>
+<div class="container">
+    <h1>Registrar Internaciones domiciliarias</h1>
+    <button
+      mat-raised-button
+      (click)="onOpenModal()"
+      class="demo-button"
+      style="margin: 2rem"
+      color="primary"
+    >
+      Agregar
+    </button>
+  
+    <mat-form-field appearance="fill">
+      <mat-label>Filtrar por Fecha</mat-label>
+  
+      <mat-select
+        [formControl]="filtroFecha"
+        panelClass="filtroFecha-{{ filtroFecha.value }}"
+      >
+        <mat-option value="mesActual" selected>Mes Actual</mat-option>
+        <mat-option value="mesAnterior">Mes Anterior</mat-option>
+        <mat-option value="hoy">Hoy</mat-option>
+        <mat-option value="ultimaSemana">Última Semana</mat-option>
+        <!-- Opciones adicionales según tus necesidades -->
+      </mat-select>
+    </mat-form-field>
+  
+    <button
+      mat-raised-button
+      (click)="null"
+      class="mat-margin-start"
+      color="accent"
+    >
+      Aplicar
+    </button>
+    <button mat-button (click)="agregarFila()">Agregar Fila</button>
+  </div>
+  <mat-progress-bar mode="query" *ngIf="progressBar"></mat-progress-bar>
+  
+<table
+  mat-table
+  [dataSource]="dataToDisplay"
+  class="mat-elevation-z8 demo-table"
+>
+  <!-- Fecha Column -->
+  <ng-container matColumnDef="date">
+    <th mat-header-cell *matHeaderCellDef>Fecha</th>
+    <td mat-cell *matCellDef="let element">
+      {{ element[0].date | date : "dd/MM/yyyy" }}
+    </td>
+  </ng-container>
+  <!-- Tipo Column -->
+  <!-- <ng-container matColumnDef="tipo">
+    <th mat-header-cell *matHeaderCellDef>Tipo</th>
+    <td
+      id="tipo"
+      mat-cell
+      *matCellDef="let element"
+      [ngClass]="getColorClass(element[0].tipo)"
+    >
+      {{ element[0].tipo }}
+    </td>
+  </ng-container> -->
+
+  <!-- categoria Column -->
+  <ng-container matColumnDef="category_name">
+    <th mat-header-cell *matHeaderCellDef>Categoria</th>
+    <td mat-cell *matCellDef="let element">
+      {{ element[1] | titlecase }}
+    </td>
+  </ng-container>
+  <!-- Descripcion Column -->
+  <ng-container matColumnDef="description">
+    <th mat-header-cell *matHeaderCellDef>Descripción</th>
+    <td mat-cell *matCellDef="let element">{{ element[0].description }}</td>
+  </ng-container>
+
+  <!-- Monto Column -->
+  <ng-container matColumnDef="amount">
+    <th mat-header-cell *matHeaderCellDef>Monto</th>
+    <!-- <td mat-cell *matCellDef="let element" >
+      
+      {{ element[0].amount | currency : "$" }}
+    </td> -->
+    <!-- <td mat-cell *matCellDef="let element" [ngStyle]="getStyle(element)">
+      <ng-container *ngIf="element[0]?.tipo === 'INGRESO'; else gasto">
+        {{ element[0]?.amount | currency : "$" }}
+      </ng-container>
+      <ng-template #gasto>
+        {{ -element[0]?.amount | currency : "$" }}
+      </ng-template>
+    </td> -->
+  </ng-container>
+
+  <!-- Acciones Column -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Acciones</th>
+    <td mat-cell *matCellDef="let element">
+      <div class="table-btn-row" *ngIf="selected">
+        <button
+          mat-flat-button
+          (click)="onOpenModal(element)"
+          matTooltip="Editar"
+          class="custom-button"
+        >
+          <mat-icon color="accent">edit</mat-icon>
+        </button>
+        <button
+          mat-flat-button
+          (click)="openDeleteConfirmationDialog(element[0].id)"
+          matTooltip="Borrar"
+          class="custom-button"
+        >
+          <mat-icon color="warn">delete</mat-icon>
+        </button>
+      </div>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr
+    mat-row
+    class="element-row"
+    *matRowDef="let row; columns: displayedColumns"
+    (click)="seleccionarFila(row)"
+  >
+    <!-- Contenido de las celdas de la fila -->
+  </tr>
+</table>
+<mat-paginator [pageSizeOptions]="[5, 10, 25, 50]"></mat-paginator>
+
+<div *ngIf="noHayResultados">No hay resultados disponibles.</div>
+
+<div class="spinner-container">
+  <mat-spinner *ngIf="mostrarSpinner" class="spinner"></mat-spinner>
+</div>

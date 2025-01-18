@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 
 import { InternacionDomiciliariaRoutingModule } from './internacion-domiciliaria-routing.module';
 import { InternacionDomiciliariaComponent } from './internacion-domiciliaria.component';
+import { MaterialModule } from 'src/app/material.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -11,7 +13,13 @@ import { InternacionDomiciliariaComponent } from './internacion-domiciliaria.com
   ],
   imports: [
     CommonModule,
-    InternacionDomiciliariaRoutingModule
+    InternacionDomiciliariaRoutingModule,
+    MaterialModule,
+    FormsModule,
+    ReactiveFormsModule,
+
+
+
   ]
 })
 export class InternacionDomiciliariaModule { }

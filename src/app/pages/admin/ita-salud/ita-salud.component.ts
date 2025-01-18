@@ -22,7 +22,6 @@ import {
   MovimientoCatNombreDTO,
   TIPO,
 } from 'src/app/interfaces/formMovimientos';
-import { DataService } from 'src/app/services/data.service';
 import { Category } from '../components/ajustes/ajustes.component';
 import { ItaSaludService } from 'src/app/services/ita-salud.service';
 import { ConfirmarBorradoComponent } from 'src/app/shared/components/confirmar-borrado/confirmar-borrado.component';

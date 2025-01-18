@@ -41,16 +41,16 @@
       <!-- <mat-panel-description> Ingreso Egreso </mat-panel-description> -->
     </mat-expansion-panel-header>
     <mat-nav-list dense>
-      <a mat-list-item routerLink="#"
-        ><mat-icon>attach_money</mat-icon>Billing</a
-      >
-      <a mat-list-item routerLink="#"
-        ><mat-icon>notification_important</mat-icon>Notification</a
-      >
+      <a mat-list-item (click)="(null)">
+        <mat-icon>
+          <span class="material-symbols-outlined"> add_circle_outline </span>
+        </mat-icon>
+        <span class="nav-link">Agregar</span>
+      </a>
     </mat-nav-list>
     <a mat-list-item routerLink="/admin/ita-salud">
       <mat-icon> list </mat-icon>
-      <span class="nav-link">Movimientos</span>
+      <span class="nav-link">Lista</span>
     </a>
     <a mat-list-item routerLink="/admin/ita-salud">
       <mat-icon> build </mat-icon>

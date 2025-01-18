@@ -8,7 +8,7 @@ import {
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { DatePipe } from '@angular/common';
 import { GraficoComponent } from '../components/grafico/grafico.component';
-
+import { TIPO } from 'src/app/interfaces/formMovimientos';
 export interface Tile {
   color: string;
   cols: number;
@@ -126,7 +126,7 @@ export class DashboardComponent implements OnInit {
 
     console.log('Totales por categoría:', totalesPorCategoria);
   }
-
+  
   // Calcular la diferencia entre ingresos y egresos
   calcularDiferenciaIngresosEgresos(): number {
     let ingresos = 0;

@@ -16,7 +16,6 @@
           matInput
           aria-label="dni"
           [matAutocomplete]="auto1"
-          [formControl]="pacienteDNICtrl"
         />
         <mat-autocomplete #auto1="matAutocomplete">
           <mat-option
@@ -33,42 +32,46 @@
 
       <br />
 
-      <mat-slide-toggle> Nuevo paciente? </mat-slide-toggle>
+      <!-- <mat-slide-toggle> Nuevo paciente? </mat-slide-toggle> -->
 
       <!-- Fin busqueda paciente -->
-
+      <!-- <div *ngIf="false"> </div>
       <mat-form-field>
         <mat-label for="apellido">Apellido</mat-label>
         <input
           name="apellido"
-          formControlName="apellido"
+          formControlName="lastName"
           matInput
           [value]="selectedPaciente?.lastName"
+          [formControl]="pacienteLastNameCtrl"
+
         />
       </mat-form-field>
 
       <mat-form-field>
         <mat-label>Nombres</mat-label>
         <input
-          formControlName="nombre"
+          formControlName="firstName"
           matInput
           [value]="selectedPaciente?.firstName"
-        />
-      </mat-form-field>
-    </form>
-    <mat-form-field>
-      <mat-label>DNI</mat-label>
-      <input matInput type="number" min="1" [value]="selectedPaciente?.dni" />
-    </mat-form-field>
+          [formControl]="pacienteNameCtrl"
 
+        />
+      </mat-form-field> -->
+    </form>
+    <!-- <mat-form-field>
+      <mat-label>DNI</mat-label>
+      <input matInput type="number" min="1" [value]="selectedPaciente?.dni"
+      [formControl]="pacienteDNICtrl"
+      />
+    </mat-form-field> -->
+<!-- 
     <mat-form-field class="form-new-preocupacional">
       <mat-label>EMPRESA</mat-label>
-      <!-- <input matInput aria-label="numId" [matAutocomplete]="auto2" /> -->
       <input
         matInput
         aria-label="numId"
         [matAutocomplete]="auto2"
-        [disabled]="!selectedPaciente || !selectedPaciente.empresa_id"
       />
       <mat-autocomplete #auto2="matAutocomplete">
         <mat-option
@@ -80,7 +83,7 @@
           <small>{{ empresa.razonSocial }}</small>
         </mat-option>
       </mat-autocomplete>
-    </mat-form-field>
+    </mat-form-field> -->
     <mat-action-row>
       <button mat-button color="primary" (click)="nextStep()">Siguiente</button>
     </mat-action-row>
@@ -113,7 +116,7 @@
     </mat-expansion-panel-header>
 
     <mat-form-field class="form-new-preocupacional">
-      <mat-label>Tipo de Examen</mat-label>
+      <mat-label>Tipo de Exámen</mat-label>
       <mat-select name="examType">
         <mat-option value="preocupacional">Examen Preocupacional</mat-option>
         <mat-option value="noRecurrente">Examen No Recurrente</mat-option>

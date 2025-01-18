@@ -8,4 +8,8 @@ const routes: Routes = [{ path: '', component: InternacionDomiciliariaComponent 
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class InternacionDomiciliariaRoutingModule { }
+export class InternacionDomiciliariaRoutingModule {
+
+  noHayResultados: boolean = false;
+
+ }

@@ -23,31 +23,55 @@ import { empresas, pacientes, tiposExamenes } from 'src/app/shared/data/data';
 })
 export class PreocupacionalesComponent implements OnInit {
   preocupacionalForm: FormGroup<{
-    id: FormControl<string | null>;
+    // id: FormControl<string | null>;
     dni: FormControl<string | null>;
-    // role: FormControl<string | null>;
-    firstName: FormControl<string | null>;
-    lastName: FormControl<string | null>;
-    email: FormControl<string | null>;
-    phoneNumber: FormControl<string | null>;
-    dateOfBirth: FormControl<string | null>;
-    gender: FormControl<string | null>;
-    empresa_id: FormControl<string | null>;
+    // // role: FormControl<string | null>;
+    // firstName: FormControl<string | null>;
+    // lastName: FormControl<string | null>;
+    // email: FormControl<string | null>;
+    // phoneNumber: FormControl<string | null>;
+    // dateOfBirth: FormControl<string | null>;
+    // gender: FormControl<string | null>;
+    // empresa_id: FormControl<string | null>;
+    pacienteId: FormControl<string | null>,
+    examenId: FormControl<string | null>,
+    dateExamen: FormControl<Date | null>,
+
   }>;
 
+  pacienteForm: FormGroup<{
+    id: FormControl<string | null>;
+    // dni: FormControl<string | null>;
+    // role: FormControl<string | null>;
+    // firstName: FormControl<string | null>;
+    // lastName: FormControl<string | null>;
+    // email: FormControl<string | null>;
+    // phoneNumber: FormControl<string | null>;
+    // dateOfBirth: FormControl<string | null>;
+    // gender: FormControl<string | null>;
+    // empresa_id: FormControl<string | null>;
+  }>
+
   constructor(private fb: FormBuilder) {
-    this.preocupacionalForm = this.fb.group({
+    this.pacienteForm = this.fb.group({
       id: [''],
-      dni: ['', Validators.required],
+      // dni: ['', Validators.required],
       // role: ['', Validators.required],
-      firstName: ['', Validators.required],
-      lastName: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      phoneNumber: ['', Validators.required],
-      dateOfBirth: ['', Validators.required],
-      gender: ['', Validators.required],
-      empresa_id: [''],
+      // firstName: ['', Validators.required],
+      // lastName: ['', Validators.required],
+      // email: ['', [Validators.required, Validators.email]],
+      // phoneNumber: ['', Validators.required],
+      // dateOfBirth: ['', Validators.required],
+      // gender: ['', Validators.required],
+      // empresa_id: [''],
     });
+    this.preocupacionalForm = this.fb.group({
+      dni:[''],
+      pacienteId:[''],
+      examenId:[''],
+      dateExamen:[new Date],
+      
+    })
   }
   selectedPaciente?: Patient;
   selectedEmpresa?: Company;
@@ -96,7 +120,8 @@ export class PreocupacionalesComponent implements OnInit {
 
   nextStep() {
     this.step++;
-    // console.log('pacienteCtrl->', this.pacienteCtrl);
+  console.log("form->", this.preocupacionalForm.value);
+  
   }
 
   prevStep() {
@@ -105,6 +130,8 @@ export class PreocupacionalesComponent implements OnInit {
 
   onDniSelected(paciente: Patient) {
     this.selectedPaciente = paciente;
+    console.log(paciente);
+    
   }
   onNumIdSelected(empresa: Company) {
     this.selectedEmpresa = empresa;
@@ -183,6 +210,8 @@ export class PreocupacionalesComponent implements OnInit {
   // }
   onPacienteSelected(paciente: Patient) {
     this.selectedPaciente = paciente;
+    console.log(paciente);
+    
     if (paciente.empresa_id) {
       // Buscar la empresa correspondiente (puedes adaptar esto según tu estructura de datos)
       const empresaEncontrada = empresas.find(

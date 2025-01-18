@@ -84,7 +84,7 @@
       {{ element[0].amount | currency : "$" }}
     </td> -->
     <td mat-cell *matCellDef="let element" [ngStyle]="getStyle(element)">
-      <ng-container *ngIf="element[0]?.tipo === 'INGRESO'; else gasto">
+      <ng-container *ngIf="element[0]?.tipo === ''; else gasto">
         {{ element[0]?.amount | currency : "$" }}
       </ng-container>
       <ng-template #gasto>
@@ -131,9 +131,7 @@
 <mat-paginator [pageSizeOptions]="[5, 10, 25, 50]"></mat-paginator>
 
 <div *ngIf="noHayResultados">No hay resultados disponibles.</div>
-<!-- Renderizar la lista de movimientos aquí -->
 
-<!-- <ng-template #loading>Cargando...</ng-template> -->
 <div class="spinner-container">
   <mat-spinner *ngIf="mostrarSpinner" class="spinner"></mat-spinner>
 </div>
